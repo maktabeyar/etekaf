@@ -2,8 +2,8 @@
 <html lang="fa" dir="rtl" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>۳ روز تا بی‌نهایت | کتاب کار جامع اعتکاف دانش‌آموزی (نسخه ۱.۴.۰)</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <title>۳ روز تا بی‌نهایت | کتاب کار جامع اعتکاف دانش‌آموزی</title>
     <!-- بارگذاری Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- فونت وزیرمتن و اینتر -->
@@ -40,8 +40,8 @@
     <style>
         /* اسکرول بار سفارشی */
         ::-webkit-scrollbar {
-            width: 8px;
-            height: 8px;
+            width: 6px;
+            height: 6px;
         }
         ::-webkit-scrollbar-track {
             background: #f1f5f9;
@@ -60,6 +60,13 @@
             background-size: 32px 32px;
             background-position: 0 0, 16px 16px;
         }
+        /* استایل آیتم فعال در فهرست سرفصل‌ها */
+        .toc-link.active-toc {
+            background-color: #ede9fe !important;
+            color: #5b21b6 !important;
+            font-weight: 800 !important;
+            border-right: 3px solid #7c3aed;
+        }
         @media print {
             .no-print { display: none !important; }
             body { background: white !important; color: black !important; }
@@ -67,61 +74,61 @@
         }
     </style>
 </head>
-<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-brand-600 selection:text-white overflow-x-hidden pb-20 lg:pb-0">
 
-    <!-- هدر و قهرمان صفحه (Hero Section) -->
+    <!-- هدر و قهرمان صفحه (Hero Section - Mobile First) -->
     <header class="islamic-pattern text-white relative overflow-hidden border-b-4 border-amber-400">
         <div class="absolute inset-0 bg-gradient-to-bl from-brand-950/90 via-brand-900/85 to-slate-900/95"></div>
         
         <!-- نوار ابزار بالایی -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap items-center justify-between gap-4 no-print">
-            <div class="flex items-center gap-2 text-xs sm:text-sm text-brand-200 bg-white/10 backdrop-blur-md px-3.5 py-1.5 rounded-full border border-white/15">
-                <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i>
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 flex flex-wrap items-center justify-between gap-3 no-print">
+            <div class="flex items-center gap-2 text-xs sm:text-sm text-brand-200 bg-white/10 backdrop-blur-md px-3 py-1.5 rounded-full border border-white/15">
+                <i data-lucide="book-open" class="w-4 h-4 text-amber-400 shrink-0"></i>
                 <span>یک طرح کارا | هیأت مکتب‌الشهداء تفت</span>
             </div>
             <div class="flex items-center gap-2">
-                <button onclick="window.print()" class="flex items-center gap-1.5 text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl transition border border-white/15">
+                <button onclick="window.print()" class="flex items-center gap-1.5 text-xs sm:text-sm bg-white/10 hover:bg-white/20 text-white px-3 py-2 rounded-xl transition border border-white/15">
                     <i data-lucide="printer" class="w-4 h-4"></i>
-                    <span>چاپ / PDF</span>
+                    <span class="hidden sm:inline">چاپ / PDF</span>
                 </button>
-                <button id="mobileMenuBtn" class="lg:hidden flex items-center gap-1.5 text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-2 rounded-xl transition">
-                    <i data-lucide="menu" class="w-4 h-4"></i>
-                    <span>فهرست</span>
+                <button id="mobileMenuBtn" class="lg:hidden flex items-center gap-1.5 text-xs sm:text-sm bg-amber-500 hover:bg-amber-600 text-slate-950 font-bold px-3.5 py-2 rounded-xl transition shadow-md">
+                    <i data-lucide="list" class="w-4 h-4"></i>
+                    <span>فهرست سرفصل‌ها</span>
                 </button>
             </div>
         </div>
 
         <!-- محتوای اصلی جلد -->
-        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-8 space-y-6">
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-14 lg:py-16">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+                <div class="lg:col-span-8 space-y-5">
                     <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-300 text-xs sm:text-sm font-semibold">
                         <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-                        نسخه ۱.۴.۰ | ویرایش ۱۴۰۵ (ساختار پیوست‌های سالانه)
+                        آخرین ویرایش: ۱۵ آذر ۱۴۰۵
                     </div>
                     
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-500 p-0.5 shadow-2xl shrink-0">
+                    <div class="flex items-center gap-3 sm:gap-4">
+                        <div class="w-14 h-14 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-tr from-brand-600 to-amber-500 p-0.5 shadow-2xl shrink-0">
                             <div class="w-full h-full bg-brand-950 rounded-2xl flex items-center justify-center">
-                                <i data-lucide="infinity" class="w-10 h-10 sm:w-12 sm:h-12 text-amber-400"></i>
+                                <i data-lucide="infinity" class="w-8 h-8 sm:w-12 sm:h-12 text-amber-400"></i>
                             </div>
                         </div>
                         <div>
-                            <h1 class="text-3xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white">
+                            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white">
                                 ۳ روز تا <span class="text-transparent bg-clip-text bg-gradient-to-l from-amber-300 to-brand-300">بی‌نهایت</span>
                             </h1>
-                            <p class="text-base sm:text-xl text-brand-100 mt-2 font-medium">
+                            <p class="text-sm sm:text-lg text-brand-100 mt-1.5 font-medium leading-snug">
                                 مجموعه ایده‌ها، ساختار تشکیلاتی و دستورالعمل اجرایی برگزاری اعتکاف دانش‌آموزی
                             </p>
                         </div>
                     </div>
 
                     <!-- نوار جستجو -->
-                    <div class="max-w-xl pt-2 no-print">
+                    <div class="max-w-xl pt-1 no-print">
                         <div class="relative">
-                            <input type="text" id="searchInput" placeholder="جستجو در وظایف واحدها، ایده‌ها، گانت‌چارت یا سین برنامه..." 
-                                class="w-full bg-white/10 backdrop-blur-md text-white placeholder-brand-200/70 border border-white/20 rounded-2xl py-3.5 pr-12 pl-4 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition text-sm sm:text-base">
-                            <i data-lucide="search" class="w-5 h-5 text-brand-200 absolute right-4 top-1/2 -translate-y-1/2"></i>
+                            <input type="text" id="searchInput" placeholder="جستجو در وظایف، ایده‌ها، گانت‌چارت یا سین برنامه..." 
+                                class="w-full bg-white/10 backdrop-blur-md text-white placeholder-brand-200/70 border border-white/20 rounded-2xl py-3 pr-11 pl-4 focus:outline-none focus:ring-2 focus:ring-amber-400 focus:bg-white/15 transition text-sm">
+                            <i data-lucide="search" class="w-5 h-5 text-brand-200 absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                         </div>
                         <p id="searchStatus" class="text-xs text-amber-300 mt-2 hidden"></p>
                     </div>
@@ -129,18 +136,18 @@
 
                 <!-- کارت شناسنامه اثر -->
                 <div class="lg:col-span-4">
-                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-6 space-y-3.5 text-sm shadow-2xl">
-                        <div class="flex items-center justify-between border-b border-white/10 pb-3">
+                    <div class="bg-white/10 backdrop-blur-md border border-white/15 rounded-3xl p-5 sm:p-6 space-y-3 text-sm shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-2.5">
                             <span class="font-bold text-amber-300 flex items-center gap-2">
                                 <i data-lucide="file-badge" class="w-4 h-4"></i>
                                 شناسنامه کتاب کار
                             </span>
-                            <span class="text-xs bg-brand-600 px-2.5 py-0.5 rounded-lg font-mono">v1.4.0</span>
+                            <span class="text-xs bg-brand-600/80 border border-brand-400/30 px-2.5 py-0.5 rounded-lg">۱۵ آذر ۱۴۰۵</span>
                         </div>
                         <div class="space-y-2 text-brand-100 text-xs sm:text-sm leading-relaxed">
                             <p><strong class="text-white">عنوان نشریه:</strong> یک طرح کارا (طرح‌های کارآمد برای هیأت‌ها)</p>
                             <p><strong class="text-white">تهیه و تنظیم:</strong> دبیرخانه اعتکاف دانش‌آموزی هیأت مکتب‌الشهداء تفت (برگرفته از جامعه ایمانی مشعر)</p>
-                            <p><strong class="text-white">تولید:</strong> جبهه فرهنگی میقات ظهور (گروه پژوهشی تبلیغی امام محمد باقر علیه‌السلام)</p>
+                            <p><strong class="text-white">تاریخ آخرین ویرایش:</strong> ۱۵ آذر ۱۴۰۵</p>
                         </div>
                     </div>
                 </div>
@@ -148,80 +155,86 @@
         </div>
     </header>
 
-    <!-- کانتینر اصلی با سایدبار چسبان -->
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
-        <div class="flex flex-col lg:flex-row gap-8">
+    <!-- دکمه شناور دسترسی سریع به فهرست در موبایل (همیشه در دسترس در هر نقطه صفحه) -->
+    <button id="floatingTocBtn" class="lg:hidden fixed bottom-5 left-5 z-40 flex items-center gap-2 bg-brand-700 hover:bg-brand-800 active:scale-95 text-white font-bold text-xs sm:text-sm px-4 py-3.5 rounded-full shadow-2xl border-2 border-amber-400/80 transition no-print">
+        <i data-lucide="list-tree" class="w-5 h-5 text-amber-300"></i>
+        <span>فهرست سرفصل‌ها</span>
+    </button>
 
-            <!-- منوی ناوبری کناری (Sidebar) -->
+    <!-- کانتینر اصلی با سایدبار چسبان -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 py-6 sm:py-8">
+        <div class="flex flex-col lg:flex-row gap-6 lg:gap-8">
+
+            <!-- منوی ناوبری کناری (Desktop Sidebar) -->
             <aside id="sidebarMenu" class="hidden lg:block lg:w-72 shrink-0 no-print">
-                <div class="sticky top-6 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 max-h-[calc(100vh-3rem)] overflow-y-auto">
+                <div class="sticky top-6 bg-white rounded-3xl shadow-sm border border-slate-200/80 p-4 max-h-[calc(100vh-3rem)] overflow-y-auto">
                     <div class="text-xs font-bold text-slate-400 uppercase tracking-wider mb-3 px-2">فهرست سرفصل‌ها</div>
                     <nav class="space-y-1 text-sm font-medium" id="tocNav">
-                        <a href="#archive-rule" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-700 bg-amber-50 hover:bg-amber-100 transition">
-                            <i data-lucide="folder-archive" class="w-4 h-4 shrink-0"></i>
+                        <a href="#archive-rule" data-target="archive-rule" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-amber-800 hover:bg-amber-50 transition">
+                            <i data-lucide="folder-archive" class="w-4 h-4 shrink-0 text-amber-600"></i>
                             <span>پروتکل بایگانی دیجیتال</span>
                         </a>
-                        <a href="#leader-quotes" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#leader-quotes" data-target="leader-quotes" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="quote" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>کلام رهبر شهید انقلاب</span>
                         </a>
-                        <a href="#intro-approach" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#intro-approach" data-target="intro-approach" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="compass" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>مقدمه و رویکرد چشیدنی</span>
                         </a>
-                        <a href="#prerequisites" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#prerequisites" data-target="prerequisites" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="list-checks" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>گام‌های سه‌گانه آغازین</span>
                         </a>
-                        <a href="#org-chart" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#org-chart" data-target="org-chart" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="network" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>سازمان‌نما (چارت تشکیلاتی)</span>
                         </a>
-                        <a href="#macro-principles" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#macro-principles" data-target="macro-principles" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="shield-check" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>اصول کلان و دبیر اجرایی</span>
                         </a>
                         
                         <div class="pt-2 pb-1 px-2 text-xs font-bold text-slate-400">معاونت‌های هفت‌گانه</div>
-                        <a href="#dept-cultural" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold">۱</span>
+                        <a href="#dept-cultural" data-target="dept-cultural" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-brand-100 text-brand-700 flex items-center justify-center text-xs font-bold shrink-0">۱</span>
                             <span>معاونت فرهنگی و مربیان</span>
                         </a>
-                        <a href="#dept-logistics" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold">۲</span>
+                        <a href="#dept-logistics" data-target="dept-logistics" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold shrink-0">۲</span>
                             <span>معاونت تدارکات</span>
                         </a>
-                        <a href="#dept-supply" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold">۳</span>
+                        <a href="#dept-supply" data-target="dept-supply" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold shrink-0">۳</span>
                             <span>معاونت تأمین</span>
                         </a>
-                        <a href="#dept-decor" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold">۴</span>
+                        <a href="#dept-decor" data-target="dept-decor" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-purple-100 text-purple-700 flex items-center justify-center text-xs font-bold shrink-0">۴</span>
                             <span>معاونت فضاسازی</span>
                         </a>
-                        <a href="#dept-pr" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center text-xs font-bold">۵</span>
+                        <a href="#dept-pr" data-target="dept-pr" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-pink-100 text-pink-700 flex items-center justify-center text-xs font-bold shrink-0">۵</span>
                             <span>معاونت روابط عمومی</span>
                         </a>
-                        <a href="#dept-discipline" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-bold">۶</span>
+                        <a href="#dept-discipline" data-target="dept-discipline" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-rose-100 text-rose-700 flex items-center justify-center text-xs font-bold shrink-0">۶</span>
                             <span>معاونت نظم و آرایش</span>
                         </a>
-                        <a href="#dept-hr" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
-                            <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold">۷</span>
+                        <a href="#dept-hr" data-target="dept-hr" class="toc-link flex items-center gap-2 px-3 py-1.5 rounded-xl text-slate-600 hover:bg-brand-50 hover:text-brand-700 transition text-xs sm:text-sm">
+                            <span class="w-5 h-5 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center text-xs font-bold shrink-0">۷</span>
                             <span>معاونت نیروی انسانی *</span>
                         </a>
 
                         <div class="pt-2 pb-1 px-2 text-xs font-bold text-slate-400">برنامه‌ریزی و پیوست‌ها</div>
-                        <a href="#pre-event" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#pre-event" data-target="pre-event" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="handshake" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>هماهنگی‌های پیش از اعتکاف</span>
                         </a>
-                        <a href="#gantt-chart" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
+                        <a href="#gantt-chart" data-target="gantt-chart" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-slate-700 hover:bg-brand-50 hover:text-brand-700 transition">
                             <i data-lucide="calendar-clock" class="w-4 h-4 shrink-0 text-brand-500"></i>
                             <span>گانت‌چارت زمان‌بندی معکوس</span>
                         </a>
-                        <a href="#appendices" class="flex items-center gap-2.5 px-3 py-2 rounded-xl text-brand-700 bg-brand-50 hover:bg-brand-100 transition font-bold">
+                        <a href="#appendices" data-target="appendices" class="toc-link flex items-center gap-2.5 px-3 py-2 rounded-xl text-brand-700 hover:bg-brand-50 transition font-semibold">
                             <i data-lucide="paperclip" class="w-4 h-4 shrink-0"></i>
                             <span>پیوست‌های سالانه (سین ۱۴۰۳)</span>
                         </a>
@@ -230,17 +243,17 @@
             </aside>
 
             <!-- محتوای اصلی کتاب کار -->
-            <main class="flex-1 min-w-0 space-y-10" id="mainContent">
+            <main class="flex-1 min-w-0 space-y-8 sm:space-y-10" id="mainContent">
 
                 <!-- دستورالعمل مستندسازی و بایگانی دیجیتال -->
-                <section id="archive-rule" class="searchable-card bg-gradient-to-l from-amber-50 to-orange-50/70 border-r-4 border-amber-500 rounded-3xl p-6 sm:p-7 shadow-sm">
-                    <div class="flex items-start gap-4">
-                        <div class="w-12 h-12 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
-                            <i data-lucide="folder-archive" class="w-6 h-6"></i>
+                <section id="archive-rule" class="scroll-section searchable-card bg-gradient-to-l from-amber-50 to-orange-50/70 border-r-4 border-amber-500 rounded-3xl p-5 sm:p-7 shadow-sm">
+                    <div class="flex items-start gap-3 sm:gap-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-2xl bg-amber-500/15 text-amber-700 flex items-center justify-center shrink-0">
+                            <i data-lucide="folder-archive" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                         </div>
                         <div class="space-y-2">
-                            <h2 class="text-lg sm:text-xl font-extrabold text-amber-950">دستورالعمل مستندسازی و بایگانی دیجیتال</h2>
-                            <p class="text-sm sm:text-base text-amber-900 leading-relaxed">
+                            <h2 class="text-base sm:text-xl font-extrabold text-amber-950">دستورالعمل مستندسازی و بایگانی دیجیتال</h2>
+                            <p class="text-xs sm:text-base text-amber-900 leading-relaxed">
                                 کلیه فایل‌های خام و اجرایی هر دوره — اعم از فایل‌های لایه‌باز پوسترها، بنرها، طرح جلد، کاربرگ‌ها، نقشه گنج، فرم ثبت‌نام و تعهدنامه، فایل اکسل پذیرش، جدول امتیازدهی حلقه‌ها، لیست بانیان و ریز هزینه‌ها — باید با نام‌گذاری مشخص و تفکیک سال، <strong>در کنار همین فایل اصلی در پوشه بایگانی دبیرخانه نگهداری شوند</strong> تا برای دوره‌های آتی قابل بهره‌برداری و ویرایش باشند.
                             </p>
                         </div>
@@ -248,78 +261,78 @@
                 </section>
 
                 <!-- کلام رهبر شهید انقلاب -->
-                <section id="leader-quotes" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="leader-quotes" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-5">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
-                                <i data-lucide="quote" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="quote" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
                             <div>
-                                <h2 class="text-xl sm:text-2xl font-black text-slate-900">کلام رهبر شهید انقلاب درباره اعتکاف و جوانان</h2>
+                                <h2 class="text-lg sm:text-2xl font-black text-slate-900">کلام رهبر شهید انقلاب درباره اعتکاف و جوانان</h2>
                                 <p class="text-xs sm:text-sm text-slate-500">بسم الله الرحمن الرحیم — رهنمودهای راهبردی</p>
                             </div>
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«ما یک مجموعه بزرگ جوان داریم که مؤمن‌اند، متدین‌اند، انقلابی‌اند، اهل توسل‌اند، اهل شور و عشق به معنویت‌اند. این چیز کمی نیست؛ این چیز خیلی مهمی است؛ خیلی چیز بزرگی است. عده‌ای اهل قرآن‌اند. عده‌ای اهل اعتکاف‌اند. عده‌ای اهل پیاده‌روی اربعین‌اند. عده‌ای اهل ایستادگی در میدان‌های انقلاب و در مظاهر انقلاب‌اند. این خیلی با عظمت است. خیلی با ارزش است؛ دشمن با همه اینها مخالف است».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«ما یک مجموعه بزرگ جوان داریم که مؤمن‌اند، متدین‌اند، انقلابی‌اند، اهل توسل‌اند، اهل شور و عشق به معنویت‌اند. این چیز کمی نیست؛ این چیز خیلی مهمی است؛ خیلی چیز بزرگی است. عده‌ای اهل قرآن‌اند. عده‌ای اهل اعتکاف‌اند. عده‌ای اهل پیاده‌روی اربعین‌اند. عده‌ای اهل ایستادگی در میدان‌های انقلاب و در مظاهر انقلاب‌اند. این خیلی با عظمت است. خیلی با ارزش است؛ دشمن با همه اینها مخالف است».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۵/۰۲/۰۱
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«این گرایشی که امروز در محیط جوان کشور به معنویات وجود دارد، خیلی با ارزش است؛ این شب‌های احیاء، این مجالس توسل، این اعتکاف‌ها، این دعاهای کمیل، دعای ابوحمزه، این همه جوان، این اشک‌ها، این توجه‌ها خیلی قیمت دارد. اینها را نگه دارید؛ اینها ارزش دارد، ارزشش هم فقط برای شخص خود شما نیست، برای کشور ارزش دارد».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«این گرایشی که امروز در محیط جوان کشور به معنویات وجود دارد، خیلی با ارزش است؛ این شب‌های احیاء، این مجالس توسل، این اعتکاف‌ها، این دعاهای کمیل، دعای ابوحمزه، این همه جوان، این اشک‌ها، این توجه‌ها خیلی قیمت دارد. اینها را نگه دارید؛ اینها ارزش دارد، ارزشش هم فقط برای شخص خود شما نیست، برای کشور ارزش دارد».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۵/۰۴/۱۲
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«اعتکاف، جای عبادت است؛ البته عبادت فقط هم نماز خواندن نیست؛ تماس خوب با معتکفین، ارتباط دوستانه و برادرانه، فراگیری از آنها، تعلیم‌دهی به آنها، معاشرت اسلامی را تجربه کردن و آموختن، همه اینها فرصت‌هایی است که در اعتکاف ممکن است پیش بیاید. برای این باید برنامه‌ریزی بشود».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«اعتکاف، جای عبادت است؛ البته عبادت فقط هم نماز خواندن نیست؛ تماس خوب با معتکفین، ارتباط دوستانه و برادرانه، فراگیری از آنها، تعلیم‌دهی به آنها، معاشرت اسلامی را تجربه کردن و آموختن، همه اینها فرصت‌هایی است که در اعتکاف ممکن است پیش بیاید. برای این باید برنامه‌ریزی بشود».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۳/۰۲/۱۵
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«سه روز روزه‌داری و انقطاع از دنباله‌های متعارف زندگی و توجه به خدای متعال و به معنویات و به معارف و به توحید، اینها خیلی با ارزش است. مراقب باشید این درست انجام بگیرد؛ درست هدایت بشود، گویندگان خوبی باشند بروند حرف بزنند، معارف دینی را به آنها یاد بدهند. از جنجال‌های گوناگونی هم که در حاشیه‌سازی‌های معمول جامعه نقش دارند، پرهیز بشود و این سه روز را بگذاریم برای جهات معنوی».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«سه روز روزه‌داری و انقطاع از دنباله‌های متعارف زندگی و توجه به خدای متعال و به معنویات و به معارف و به توحید، اینها خیلی با ارزش است. مراقب باشید این درست انجام بگیرد؛ درست هدایت بشود، گویندگان خوبی باشند بروند حرف بزنند، معارف دینی را به آنها یاد بدهند. از جنجال‌های گوناگونی هم که در حاشیه‌سازی‌های معمول جامعه نقش دارند، پرهیز بشود و این سه روز را بگذاریم برای جهات معنوی».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۳/۰۲/۱۵
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«در عرصه معنویات، دشمن می‌خواهد که مردم ما ـ به‌خصوص جوانانمان ـ از معنویات دور شوند؛ اما مجالس و اجتماعات دینی و عبادی و مساجد و نمازهای جماعت از حضور جوانان سرشار و مشحون است؛ حتی مثلاً اعتکاف که یک مستحب بسیار مهمی است و مخصوص کسانی بوده است که در گذشته به امور مستحبه توجه زیادی می‌کردند، دیدیم که جوانان ـ حتی جوانان دانشجو ـ اعتکاف می‌کنند و تعداد اعتکاف‌کنندگان زیاد بودند؛ بنابراین جوانان ما به معنویات توجه کردند».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«در عرصه معنویات، دشمن می‌خواهد که مردم ما ـ به‌خصوص جوانانمان ـ از معنویات دور شوند؛ اما مجالس و اجتماعات دینی و عبادی و مساجد و نمازهای جماعت از حضور جوانان سرشار و مشحون است؛ حتی مثلاً اعتکاف که یک مستحب بسیار مهمی است و مخصوص کسانی بوده است که در گذشته به امور مستحبه توجه زیادی می‌کردند، دیدیم که جوانان ـ حتی جوانان دانشجو ـ اعتکاف می‌کنند و تعداد اعتکاف‌کنندگان زیاد بودند؛ بنابراین جوانان ما به معنویات توجه کردند».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۳/۰۱/۰۱
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«چقدر منظره زیبا و معطری است که جمع کثیری از جوان‌های ما برخلاف سیره متعارف جوان‌های دنیا که غرق در شهوات و تمایلات نفسانی هستند، روزها و شب‌هایی را روزه بگیرند، بروند در یک مسجدی بنشینند اعتکاف کنند؛ شب و روزشان را ذکر و فکر و شنیدن معارف الهی و شنیدن احکام و مذاکره علم حقیقی ـ که علم توحید است ـ قرار دهند. این خیلی چیز مهمی است. اینها از برکت انقلاب است».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«چقدر منظره زیبا و معطری است که جمع کثیری از جوان‌های ما برخلاف سیره متعارف جوان‌های دنیا که غرق در شهوات و تمایلات نفسانی هستند، روزها و شب‌هایی را روزه بگیرند، بروند در یک مسجدی بنشینند اعتکاف کنند؛ شب و روزشان را ذکر و فکر و شنیدن معارف الهی و شنیدن احکام و مذاکره علم حقیقی ـ که علم توحید است ـ قرار دهند. این خیلی چیز مهمی است. اینها از برکت انقلاب است».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۲/۰۲/۲۵
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«من به این نسل جوان خودمان خیلی اعتقاد دارم. من معتقدم با این همه عوامل مخرب، درعین‌حال در نسل جوان ما نمایش‌های دینی و اعتقادی به‌مراتب عمیق‌تر، جذاب‌تر و پرمغزتر و پرمعناتر است. حالا همین روزها روزهای اعتکاف است؛ ماه رمضانش یک جور دیگر، ایام توسلات یک جور دیگر، نوع ورودشان در میدان‌های مقابله نظام با دستگاه‌های بین‌المللی یک جور دیگر است».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«من به این نسل جوان خودمان خیلی اعتقاد دارم. من معتقدم با این همه عوامل مخرب، درعین‌حال در نسل جوان ما نمایش‌های دینی و اعتقادی به‌مراتب عمیق‌تر، جذاب‌تر و پرمغزتر و پرمعناتر است. حالا همین روزها روزهای اعتکاف است؛ ماه رمضانش یک جور دیگر، ایام توسلات یک جور دیگر، نوع ورودشان در میدان‌های مقابله نظام با دستگاه‌های بین‌المللی یک جور دیگر است».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۹۰/۰۳/۲۳
                             </footer>
                         </blockquote>
 
-                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-5 flex flex-col justify-between space-y-3">
-                            <p class="text-sm leading-7 text-slate-700 text-justify">«امروز روز سیزدهم رجب است؛ روز شروع اعتکاف است. شما ببینید هزاران نفر جوان ما امروز رفته‌اند و در مساجد گوناگون نشسته‌اند و مشغول اعتکاف شده‌اند. با دهان روزه، با شکم خالی و لب‌های تشنه با خدای متعال تضرع می‌کنند و حرف می‌زنند؛ این خیلی ارزش دارد؛ این اعتکاف را ملت ما خیلی قدر بدانند».</p>
+                        <blockquote class="bg-slate-50/80 hover:bg-brand-50/40 transition border border-slate-200/70 rounded-2xl p-4 sm:p-5 flex flex-col justify-between space-y-3">
+                            <p class="text-xs sm:text-sm leading-7 text-slate-700 text-justify">«امروز روز سیزدهم رجب است؛ روز شروع اعتکاف است. شما ببینید هزاران نفر جوان ما امروز رفته‌اند و در مساجد گوناگون نشسته‌اند و مشغول اعتکاف شده‌اند. با دهان روزه، با شکم خالی و لب‌های تشنه با خدای متعال تضرع می‌کنند و حرف می‌زنند؛ این خیلی ارزش دارد؛ این اعتکاف را ملت ما خیلی قدر بدانند».</p>
                             <footer class="text-xs font-bold text-brand-700 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۸۷/۰۴/۲۶
                             </footer>
                         </blockquote>
 
-                        <blockquote class="md:col-span-2 bg-brand-950 text-white rounded-2xl p-6 space-y-3 shadow-md">
-                            <p class="text-sm sm:text-base leading-8 text-brand-50">«توصیه من این است که در این سه روزی که شما در مسجد هستید، تمرین مراقبت از خود بکنید؛ حرف که می‌زنید، غذا که می‌خورید، معاشرت که می‌کنید، کتاب که می‌خوانید، فکر که می‌خوانید، نقشه که برای آینده می‌کشید، در همه این چیزها مراقب باشید رضای الهی و خواست الهی را بر هوای نفستان مقدم بدارید، تسلیم هوای نفس نشوید».</p>
+                        <blockquote class="md:col-span-2 bg-brand-950 text-white rounded-2xl p-5 sm:p-6 space-y-3 shadow-md">
+                            <p class="text-xs sm:text-base leading-7 sm:leading-8 text-brand-50">«توصیه من این است که در این سه روزی که شما در مسجد هستید، تمرین مراقبت از خود بکنید؛ حرف که می‌زنید، غذا که می‌خورید، معاشرت که می‌کنید، کتاب که می‌خوانید، فکر که می‌خوانید، نقشه که برای آینده می‌کشید، در همه این چیزها مراقب باشید رضای الهی و خواست الهی را بر هوای نفستان مقدم بدارید، تسلیم هوای نفس نشوید».</p>
                             <footer class="text-xs font-bold text-amber-400 flex items-center gap-1.5">
                                 <i data-lucide="calendar" class="w-3.5 h-3.5"></i> ۱۳۸۴/۰۵/۲۸
                             </footer>
@@ -328,15 +341,15 @@
                 </section>
 
                 <!-- مقدمه و رویکرد اعتکاف -->
-                <section id="intro-approach" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                <section id="intro-approach" class="scroll-section grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                                <i data-lucide="sparkles" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="sparkles" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
-                            <h2 class="text-xl font-black text-slate-900">مقدمه: روش تربیتی «چشیدنی»</h2>
+                            <h2 class="text-lg sm:text-xl font-black text-slate-900">مقدمه: روش تربیتی «چشیدنی»</h2>
                         </div>
-                        <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-8 text-justify">
+                        <div class="space-y-3 text-xs sm:text-base text-slate-700 leading-7 sm:leading-8 text-justify">
                             <p>انتقال مفاهیم دینی و یاددادن به متربیان روش‌های گوناگونی دارد. شنیدار و دیدار از جمله روش‌های انتقال محتوا و مفاهیم است؛ مثل قصه گفتن یا نشان دادن تصاویر هنگام گفت‌وگو که قطعاً اثرگذاری مفاهیم بیشتر می‌شود.</p>
                             <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-4 text-indigo-950 font-medium">
                                 اما مهم‌ترین طریق <strong>«چشیدنی»</strong> است. وقتی متربی می‌خواهد مفهوم انفاق و ارتباط آن با فقر را درک کند، دست او را می‌گیرد و به میدان عمل می‌برد. اعتکاف از جنس چشیدنی است؛ یعنی آنچه می‌خواهیم در قالب شنیدن و دیدن انتقال دهیم، خودش حس می‌کند.
@@ -345,45 +358,48 @@
                         </div>
                     </div>
 
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center">
-                                <i data-lucide="heart-handshake" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-purple-100 text-purple-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="heart-handshake" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
-                            <h2 class="text-xl font-black text-slate-900">رویکرد اعتکاف: جهاد اکبر و تضرع</h2>
+                            <h2 class="text-lg sm:text-xl font-black text-slate-900">رویکرد اعتکاف: جهاد اکبر و تضرع</h2>
                         </div>
-                        <div class="space-y-3 text-sm sm:text-base text-slate-700 leading-8 text-justify">
+                        <div class="space-y-3 text-xs sm:text-base text-slate-700 leading-7 sm:leading-8 text-justify">
                             <p>خدا را شاکریم که قرار است سه روز را در خانه خدا به مهمانی بگذرانیم؛ چقدر دلمان تنگ شده بود برای مناجات‌های نیمه‌شب، خلوت‌های سحر، نمازهای اول وقت، درد دل با امام زمان (عج)، افطاری و سحری‌های آن.</p>
                             <div class="bg-purple-50/70 border border-purple-100 rounded-2xl p-4 text-purple-950 italic">
                                 مناجات حاج قاسم: «خدایا در دفاع از دینت دویدم، جهیدم، خزیدم، گریستم، خندیدم و خنداندم و گریستم و گریاندم، افتادم و بلند شدم.»
                             </div>
                             <p>رهبر معظم انقلاب در وصف شهید سلیمانی می‌فرماید: «این اگر چنانچه در درون خودش در آن جهاد اکبر پیروز نشده بود، این‌جور نمی‌توانست جلوی دشمن برود». ما هم در این سه روز باید دست دل‌های آماده دانش‌آموزان را در دستان پرمهر ربوبیت بگذاریم تا ارتباطشان از جنس ارتباط اهل تضرع با خداوند شود.</p>
+                            <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4 text-amber-950 text-xs sm:text-sm leading-relaxed space-y-1.5">
+                                <p><strong>توربوشارژ تربیتی و ضرورت جداسازی:</strong> نیازها، انرژی و ظرفیت معنوی نوجوان با بزرگسالان متفاوت است و تذکرهای سخت‌گیرانه بزرگسالان موجب دلزدگی او می‌شود. اعتکاف دانش‌آموزی برای نوجوان سالم نقش «توربوشارژ» و برای نوجوان آسیب‌دیده از فضای مجازی و رفقای ناباب نقش «فنر ارتقاء» دارد (با اصل کلیدی: <em>«نوجوان اول با آدم دیندار مواجه می‌شود، بعد از آن با خدا آشنا می‌شود»</em>).</p>
+                            </div>
                         </div>
                     </div>
                 </section>
 
                 <!-- گام‌های سه‌گانه آغازین -->
-                <section id="prerequisites" class="space-y-6">
+                <section id="prerequisites" class="scroll-section space-y-6">
                     <div class="flex items-center gap-3">
-                        <span class="w-2 h-8 rounded-full bg-brand-600"></span>
-                        <h2 class="text-2xl font-black text-slate-900">گام‌های سه‌گانه پیش‌نیاز برگزاری</h2>
+                        <span class="w-2 h-7 rounded-full bg-brand-600"></span>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-900">گام‌های سه‌گانه پیش‌نیاز برگزاری</h2>
                     </div>
 
                     <!-- گام اول: شناسایی مسجد -->
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
                         <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
                             <span class="px-3 py-1 rounded-xl bg-brand-600 text-white text-xs font-bold">گام اول</span>
-                            <h3 class="text-xl font-extrabold text-slate-900">شناسایی و استانداردهای مسجد</h3>
+                            <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">شناسایی و استانداردهای مسجد</h3>
                         </div>
 
                         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
                             <!-- الف) ویژگی‌های ظاهری -->
-                            <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                                <h4 class="font-bold text-brand-800 flex items-center gap-2 text-base">
-                                    <i data-lucide="map-pin" class="w-4 h-4"></i>
+                            <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-3">
+                                <h4 class="font-bold text-brand-800 flex items-center gap-2 text-sm sm:text-base">
+                                    <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i>
                                     الف) ویژگی‌های ظاهری و موقعیت جغرافیایی
                                 </h4>
-                                <ol class="list-decimal list-inside space-y-2 text-sm text-slate-700 leading-relaxed">
+                                <ol class="list-decimal list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
                                     <li>دسترسی محلی آسان برای معتکفین، مربیان و والدین.</li>
                                     <li>شناسایی نزدیک‌ترین درمانگاه، نانوایی، سوپرمارکت، رستوران و...</li>
                                     <li>قرار داشتن در دید عموم مردم (دور از انظار نباشد).</li>
@@ -392,14 +408,15 @@
                                     <li>نزدیکی به حسینیه یا مقبره شهدا برای مراسم جشن شب اول.</li>
                                     <li>برخورداری از پیشینه معنوی و سیاسی خوب.</li>
                                     <li>مردم‌شناسی و بررسی امنیت و بافت فرهنگی محله.</li>
-                                    <li>تفکیک کاملاً مجزای فضای خواهران و برادران.</li>
+                                    <li><strong>پرهیز از مسجد جامع و مساجد داخل بازار یا کنار ساختمان نیمه‌کاره:</strong> برای جلوگیری از تداخل با اعتکاف عمومی بزرگسالان و حفظ آرامش خواب صبحگاهی نوجوانان از سر و صدای بازار و ساخت‌وساز.</li>
+                                    <li><strong>عدم اشراف دید از بیرون:</strong> پوشاندن و ایمن‌سازی پنجره‌ها از دید خانه‌ها و خیابان مجاور.</li>
                                 </ol>
                             </div>
 
                             <!-- ب) فضای داخلی مسجد -->
-                            <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                                <h4 class="font-bold text-brand-800 flex items-center gap-2 text-base">
-                                    <i data-lucide="home" class="w-4 h-4"></i>
+                            <div class="lg:col-span-7 bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-3">
+                                <h4 class="font-bold text-brand-800 flex items-center gap-2 text-sm sm:text-base">
+                                    <i data-lucide="home" class="w-4 h-4 shrink-0"></i>
                                     ب) ویژگی‌های فضای داخلی مسجد (۱۹ شاخص)
                                 </h4>
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
@@ -417,13 +434,13 @@
                                     <div class="flex gap-2"><span class="font-bold text-brand-600">۱۲.</span> نظافت مطلوب و فرش تمیز و خوش‌بو.</div>
                                     <div class="flex gap-2"><span class="font-bold text-brand-600">۱۳.</span> تعداد متناسب قرآن، مهر و کتاب دعا.</div>
                                     <div class="flex gap-2"><span class="font-bold text-brand-600">۱۴.</span> کپسول آتش‌نشانی به‌روز و جعبه کمک‌های اولیه.</div>
-                                    <div class="sm:col-span-2 flex gap-2"><span class="font-bold text-brand-600">۱۵.</span> در اختیار بودن کامل مسجد و لغو برنامه‌های جنبی (دعای کمیل، ندبه و...) و منع تردد غیرمعتکفین.</div>
+                                    <div class="sm:col-span-2 flex gap-2"><span class="font-bold text-brand-600">۱۵.</span> در اختیار بودن کامل مسجد و لغو برنامه‌های جنبی (دعای کمیل، ندبه، مراسم ختم و...) و منع تردد غیرمعتکفین.</div>
                                     <div class="flex gap-2"><span class="font-bold text-brand-600">۱۶.</span> اتاق استراحت کادر و مکان خواب خدام.</div>
                                     <div class="flex gap-2"><span class="font-bold text-brand-600">۱۷.</span> خروج از مسجد پس از نماز مغرب برای افطار.</div>
-                                    <div class="sm:col-span-2 flex gap-2 bg-brand-100/70 p-2 rounded-xl text-brand-950 font-medium">
-                                        <span class="font-bold text-brand-700">۱۸.</span> جانمایی دقیق فضای خواب، غذاخوری، عبادت و <strong>فضای مطالعه و درس خواندن</strong> (مسیر سرویس بهداشتی از خوابگاه عبور نکند).
+                                    <div class="sm:col-span-2 flex gap-2 bg-brand-100/70 p-2.5 rounded-xl text-brand-950 font-medium">
+                                        <span class="font-bold text-brand-700">۱۸.</span> جانمایی دقیق فضای خواب (حداقل فضای ۲×۱ متر برای هر نفر و تفکیک بخش گرمایی‌ها و سرمایی‌ها)، غذاخوری، عبادت و <strong>فضای مطالعه و درس خواندن</strong> (مسیر سرویس بهداشتی از خوابگاه عبور نکند).
                                     </div>
-                                    <div class="sm:col-span-2 flex gap-2"><span class="font-bold text-brand-600">۱۹.</span> بررسی دقیق امکانات و محوطه داخلی و خارجی پیش از شروع جهت تعیین وضعیت اقلام.</div>
+                                    <div class="sm:col-span-2 flex gap-2"><span class="font-bold text-brand-600">۱۹.</span> بررسی دقیق امکانات و محوطه داخلی و خارجی پیش از شروع جهت تعیین وضعیت اقلام، شست‌وشوی فرش و پرده‌ها و نصب طناب رخت‌شویی مناسب برای لباس‌های خیس.</div>
                                 </div>
                             </div>
                         </div>
@@ -432,13 +449,13 @@
                     <!-- گام دوم و سوم در کنار هم -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                         <!-- گام دوم: بودجه -->
-                        <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                        <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                             <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
                                 <span class="px-3 py-1 rounded-xl bg-emerald-600 text-white text-xs font-bold">گام دوم</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">تأمین بودجه و منابع مالی</h3>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">تأمین بودجه و منابع مالی</h3>
                             </div>
-                            <p class="text-sm text-slate-600">برای آماده‌سازی تبلیغات، تدارکات و تجهیزات مکان، جذب بودجه از مسیرهای زیر انجام می‌شود:</p>
-                            <ul class="space-y-2.5 text-sm text-slate-700">
+                            <p class="text-xs sm:text-sm text-slate-600">برای آماده‌سازی تبلیغات، تدارکات و تجهیزات مکان، جذب بودجه از مسیرهای زیر انجام می‌شود:</p>
+                            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700">
                                 <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> مراجعه هدفمند به خیرین و نیکوکاران</li>
                                 <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> جذب کمک از طریق امام جمعه، روحانیون و چهره‌های فرهنگی</li>
                                 <li class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-600 shrink-0"></i> استفاده از بودجه فرهنگی مراکز دولتی (اوقاف، سازمان تبلیغات، شهرداری)</li>
@@ -450,24 +467,24 @@
                         </div>
 
                         <!-- گام سوم: مخاطب‌شناسی -->
-                        <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                        <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                             <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
                                 <span class="px-3 py-1 rounded-xl bg-blue-600 text-white text-xs font-bold">گام سوم</span>
-                                <h3 class="text-xl font-extrabold text-slate-900">مخاطب‌شناسی (دانش‌آموزان)</h3>
+                                <h3 class="text-lg sm:text-xl font-extrabold text-slate-900">مخاطب‌شناسی (دانش‌آموزان)</h3>
                             </div>
-                            <div class="space-y-3 text-sm text-slate-700">
+                            <div class="space-y-3 text-xs sm:text-sm text-slate-700">
                                 <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
                                     <h4 class="font-bold text-blue-900 mb-2">الف) ویژگی‌های عمومی:</h4>
-                                    <ul class="space-y-1.5 text-xs sm:text-sm">
+                                    <ul class="space-y-1.5">
                                         <li><strong>۱. سن و جامعه هدف:</strong> دانش‌آموزان متوسطه دوره اول، خادمان هیأت و برگزیدگان سال‌های پیشین (حلقه‌بندی بر اساس هم‌سنی).</li>
                                         <li><strong>۲. شهر، مقطع تحصیلی و نزدیکی قومی و فرهنگی.</strong></li>
                                     </ul>
                                 </div>
                                 <div class="bg-slate-50 rounded-2xl p-4 border border-slate-200/70">
-                                    <h4 class="font-bold text-blue-900 mb-1">ب) ویژگی‌های خصوصی:</h4>
-                                    <p class="text-xs sm:text-sm">بررسی خصوصیات روحی و اخلاقی دانش‌آموزان توسط مشاوران قبل از آغاز اعتکاف.</p>
+                                    <h4 class="font-bold text-blue-900 mb-1">ب) ویژگی‌های خصوصی و تیپ‌شناسی مخاطب:</h4>
+                                    <p class="leading-relaxed">بررسی خصوصیات روحی و اخلاقی پیش از اعتکاف. مخاطبان نوجوان عمدتاً در سه دسته هدف قرار می‌گیرند: ۱) آمده‌اند اعتکاف را تجربه و امتحان کنند؛ ۲) برای توبه و بازگشت آمده‌اند؛ ۳) صرفاً به هوای دوستانشان آمده‌اند. کلید مشترک برای هر سه دسته: <strong>ساختن خاطره شیرین از دینداری شاد، یاد دادن گفت‌وگوی صمیمی با خدا، و تجربه هم‌زمان اوج غم، شادی، هیجان و تفکر</strong>.</p>
                                 </div>
-                                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-xs sm:text-sm text-blue-900">
+                                <div class="bg-blue-50 border border-blue-200 rounded-2xl p-3.5 text-blue-900">
                                     <strong>زمان‌بندی:</strong> شناسایی باید حداکثر تا <strong>یک ماه قبل از اعتکاف</strong> انجام شود (مطابق <a href="#gantt-chart" class="font-bold underline">گانت‌چارت اجرایی</a>).
                                 </div>
                             </div>
@@ -476,14 +493,14 @@
                 </section>
 
                 <!-- سازمان‌نما (نمودار بصری تشکیلات) -->
-                <section id="org-chart" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="org-chart" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center">
-                                <i data-lucide="network" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand-100 text-brand-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="network" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
                             <div>
-                                <h2 class="text-xl sm:text-2xl font-black text-slate-900">سازمان‌نما اعتکاف دانش‌آموزی سه روز تا بی‌نهایت</h2>
+                                <h2 class="text-lg sm:text-2xl font-black text-slate-900">سازمان‌نما اعتکاف دانش‌آموزی سه روز تا بی‌نهایت</h2>
                                 <p class="text-xs sm:text-sm text-slate-500">ساختار هرمی تشکیلات (۱ دبیر اجرایی + ۷ معاونت + ۲۴ واحد تخصصی)</p>
                             </div>
                         </div>
@@ -491,7 +508,7 @@
 
                     <!-- گره رأس: دبیر اجرایی -->
                     <div class="flex flex-col items-center">
-                        <div class="bg-gradient-to-l from-brand-800 to-brand-950 text-white px-8 py-4 rounded-2xl shadow-lg border-2 border-amber-400 text-center">
+                        <div class="bg-gradient-to-l from-brand-800 to-brand-950 text-white px-6 sm:px-8 py-4 rounded-2xl shadow-lg border-2 border-amber-400 text-center w-full sm:w-auto">
                             <span class="text-xs text-amber-300 font-semibold block">رأس ستاد و فرماندهی عملیات</span>
                             <span class="text-lg sm:text-xl font-black">دبیر اجرایی اعتکاف</span>
                         </div>
@@ -500,7 +517,7 @@
 
                     <!-- گرید معاونت‌های هفت‌گانه -->
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                        <!-- ۱. فرهنگی -->
+                        <!-- ۱. فرهنگی (ترتیب اصلاح‌شده: محتوایی، مربیان، تشریفات، اقلام) -->
                         <a href="#dept-cultural" class="group bg-brand-50/70 hover:bg-brand-100/70 border border-brand-200 rounded-2xl p-4 transition shadow-xs">
                             <div class="flex items-center justify-between mb-3">
                                 <span class="font-black text-brand-900">۱. معاونت فرهنگی</span>
@@ -509,8 +526,8 @@
                             <div class="flex flex-wrap gap-1.5 text-xs">
                                 <span class="bg-white text-brand-800 px-2.5 py-1 rounded-lg border border-brand-200">محتوایی</span>
                                 <span class="bg-white text-brand-800 px-2.5 py-1 rounded-lg border border-brand-200">مربیان</span>
-                                <span class="bg-white text-brand-800 px-2.5 py-1 rounded-lg border border-brand-200">اقلام</span>
                                 <span class="bg-white text-brand-800 px-2.5 py-1 rounded-lg border border-brand-200">تشریفات</span>
+                                <span class="bg-white text-brand-800 px-2.5 py-1 rounded-lg border border-brand-200">اقلام</span>
                             </div>
                         </a>
 
@@ -599,17 +616,17 @@
                 </section>
 
                 <!-- اصول کلان مدیریتی و شرح وظایف دبیر اجرایی -->
-                <section id="macro-principles" class="space-y-6">
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-5">
+                <section id="macro-principles" class="scroll-section space-y-6">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-5">
                         <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-4">
-                            <h2 class="text-xl sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
-                                <i data-lucide="shield-check" class="w-6 h-6 text-brand-600"></i>
+                            <h2 class="text-lg sm:text-2xl font-black text-slate-900 flex items-center gap-2.5">
+                                <i data-lucide="shield-check" class="w-5 h-5 sm:w-6 sm:h-6 text-brand-600 shrink-0"></i>
                                 اصول کلان مدیریتی و ارزیابی کادر اجرایی
                             </h2>
                             <span class="text-xs bg-slate-100 text-slate-600 px-3 py-1 rounded-full">مواردی که با (*) مشخص شده‌اند تکمیلی هستند</span>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-sm text-slate-700 leading-relaxed">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200/60">
                                 <strong class="text-brand-900 block mb-1">۱. رشد کادر در کنار مخاطب:</strong>
                                 رشد معنوی و تشکیلاتی کادر اجرایی علاوه بر دانش‌آموزان باید بخشی از برنامه اعتکاف باشد و برای معتکف شدن کادر برنامه‌ریزی دقیق صورت گیرد.
@@ -650,118 +667,136 @@
                                 <strong class="text-brand-900 block mb-1">۱۰. تعریف مسئولیت برای ساختارشکنان:</strong>
                                 واگذاری مسئولیت‌های اجرایی کوچک در حین اعتکاف به دانش‌آموزان پرانرژی یا ساختارشکن برای تقویت حس مسئولیت‌پذیری.
                             </div>
+                            <div class="bg-rose-50/70 p-4 rounded-2xl border border-rose-200/70">
+                                <strong class="text-rose-900 block mb-1">۱۱. خط قرمزهای رفتاری کادر (ممنوعیت‌های قطعی):</strong>
+                                تحقیر، مسخره کردن، مچ‌گیری معنوی (روزه‌خواری یا نماز نخواندن)، سؤال‌پیچ کردن اعتقادی در جمع و وعده بدون عمل مطلقاً ممنوع است؛ برخورد با پوشش نامتعارف صرفاً با لبخند و عطوفت انجام شود.
+                            </div>
+                            <div class="bg-indigo-50/70 p-4 rounded-2xl border border-indigo-200/70">
+                                <strong class="text-indigo-900 block mb-1">۱۲. سناریونویسی بحران («اگرها») و فرماندهی واحد:</strong>
+                                تعیین فرمانده میدان و جانشین مشخص (پرهیز از بحث مربیان با فرمانده در جمع) و تدوین مکتوب سناریوی «اگرها» (غش کردن، دعوا، قهر و ترک مسجد، دلتنگی نیمه‌شب) همراه با تعیین دو رابط تماس اضطراری.
+                            </div>
                         </div>
                     </div>
 
                     <!-- رأس تشکیلات: دبیر اجرایی -->
-                    <div class="searchable-card bg-gradient-to-l from-brand-950 to-slate-900 text-white rounded-3xl shadow-md p-6 sm:p-8 space-y-4">
+                    <div class="searchable-card bg-gradient-to-l from-brand-950 to-slate-900 text-white rounded-3xl shadow-md p-5 sm:p-8 space-y-4">
                         <div class="flex items-center gap-3 border-b border-white/15 pb-4">
-                            <div class="w-11 h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black">
-                                <i data-lucide="crown" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-400 text-slate-950 flex items-center justify-center font-black shrink-0">
+                                <i data-lucide="crown" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
                             <div>
-                                <h3 class="text-xl font-black text-white">رأس تشکیلات: شرح وظایف دبیر اجرایی *</h3>
+                                <h3 class="text-lg sm:text-xl font-black text-white">رأس تشکیلات: شرح وظایف دبیر اجرایی *</h3>
                                 <p class="text-xs text-brand-200">مدیریت کلان، هماهنگی بین‌بخشی و راهبری ستاد</p>
                             </div>
                         </div>
-                        <ol class="list-decimal list-inside space-y-2.5 text-sm sm:text-base text-brand-50 leading-relaxed">
+                        <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-base text-brand-50 leading-relaxed">
                             <li><code>*</code> فرماندهی، هماهنگی و نظارت کلان بر عملکرد تمامی معاونت‌های هفت‌گانه از مرحله برنامه‌ریزی تا اختتامیه.</li>
                             <li><code>*</code> تشکیل جلسات منظم ستاد اجرایی پیش از اعتکاف (بر اساس <a href="#gantt-chart" class="text-amber-300 underline font-bold">گانت‌چارت اجرایی</a>)، تقسیم کار دقیق، دریافت تقویم محتوایی و پیگیری مصوبات.</li>
                             <li><code>*</code> برقراری تعامل و هماهنگی رسمی با ارکان مسجد (امام جماعت، هیأت امنا، خادم مسجد).</li>
                             <li class="bg-white/10 p-3 rounded-xl border border-white/15">
-                                <strong>ارتباط‌گیری هدفمند و رسمی با مدارس</strong> (از طریق اداره آموزش و پرورش و معاونت پرورشی مدارس)، گروه‌های تربیتی کوچک و ائمه جمعه و جماعات جهت اطلاع‌رسانی و جذب دانش‌آموزان.
+                                <strong>ارتباط‌گیری هدفمند و رسمی با مدارس</strong> (از طریق اداره آموزش و پرورش و معاونت پرورشی مدارس)، گروه‌های تربیتی کوچک و ائمه جمعه و جماعات جهت اطلاع‌رسانی و جذب دانش‌آموزان (همراه با تعامل سازنده با مدیران آموزش و پرورش در ثبت گزارش مشترک بدون واگذاری مدیریت میدان).
                             </li>
-                            <li><code>*</code> مدیریت بحران، برگزاری جلسات ارزیابی روزانه در حین اعتکاف و تصمیم‌گیری نهایی در شرایط پیش‌بینی‌نشده.</li>
-                            <li><code>*</code> برگزاری جلسه ارزیابی و آسیب‌شناسی پس از پایان اعتکاف و نظارت بر بایگانی گزارش نهایی و فایل‌های خام هر سال در کنار کتاب کار.</li>
+                            <li><code>*</code> مدیریت بحران، برگزاری جلسات ارزیابی روزانه در حین اعتکاف، تدوین سناریوی «اگرها» و تصمیم‌گیری نهایی در شرایط پیش‌بینی‌نشده.</li>
+                            <li><code>*</code> برگزاری جلسه آسیب‌شناسی (تحلیل دستاوردها و لغزش‌ها با بررسی دفتر انتقادات بچه‌ها) پس از پایان اعتکاف و نظارت بر بایگانی گزارش نهایی و فایل‌های خام هر سال در کنار کتاب کار.</li>
                         </ol>
                     </div>
                 </section>
 
                 <!-- ۱. معاونت فرهنگی -->
-                <section id="dept-cultural" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-brand-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-8">
+                <section id="dept-cultural" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-brand-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-8">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-black text-lg">۱</span>
+                            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-brand-600 text-white flex items-center justify-center font-black text-lg shrink-0">۱</span>
                             <div>
-                                <h2 class="text-2xl font-black text-slate-900">معاونت فرهنگی</h2>
-                                <p class="text-xs sm:text-sm text-slate-500">واحدها: تشریفات | محتوایی | مربیان | اقلام</p>
+                                <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت فرهنگی</h2>
+                                <p class="text-xs sm:text-sm text-slate-500">واحدها: محتوایی | مربیان | تشریفات | اقلام</p>
                             </div>
                         </div>
                         <span class="text-xs bg-brand-50 text-brand-800 border border-brand-200 px-3 py-1.5 rounded-xl font-semibold">مسئول پیشنهادی: روحانی جوان و خوش‌فکر</span>
                     </div>
 
-                    <!-- واحدهای چهارگانه فرهنگی -->
+                    <!-- واحدهای چهارگانه فرهنگی به ترتیب: اول محتوایی، دوم مربیان، سوم تشریفات، چهارم اقلام -->
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100 space-y-2">
-                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2"><i data-lucide="award" class="w-4 h-4 text-brand-600"></i> واحد تشریفات</h3>
-                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
-                                <li>دعوت از مدعوین برنامه‌ها (سخنرانان، مداحان، راویان و اساتید) و مطالبه دقیق محتوایی از آنان.</li>
-                                <li>تدوین و نصب سین برنامه سالانه در فضای مراسم و تابلوها (<a href="#appendix-1" class="text-brand-700 font-bold underline">پیوست ۱: سین ۱۴۰۳</a>).</li>
-                                <li><code>*</code> استقبال، همراهی و پذیرایی اختصاصی از مدعوین در بدو ورود تا خروج.</li>
+                        <!-- اول: واحد محتوایی -->
+                        <div class="bg-brand-50/50 rounded-2xl p-4 sm:p-5 border border-brand-100 space-y-2.5">
+                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="file-text" class="w-4 h-4 text-brand-600 shrink-0"></i> اول: واحد محتوایی</h3>
+                            <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <li>تعیین اهداف سالانه و برنامه‌ریزی‌های کلان فرهنگی و تدوین محتوای اعتکاف (انتخاب محور اصلی سال، شهید محوری، شعار و سرود).</li>
+                                <li>توجیه معتکفین و خدام نسبت به فضا، معارف و احکام اعتکاف (با همکاری معاونت) و تأکید مستمر بر عدم معطلی در فضاهای خارج از محدوده شرعی مسجد.</li>
+                                <li class="bg-white p-2.5 rounded-xl border border-brand-200/80 text-brand-950">
+                                    <strong>تعیین سیر محتوایی واحد و کتاب کار و کاربرگ‌های هر مورد</strong>؛ مثل <em>«حدیث من أین، فی أین و إلی أین»</em> یا <em>«حالت پرواز»</em> یا سیر سه‌گانه پیوسته (<strong>۱. جنگ روایت‌ها</strong>، <strong>۲. دروغ نگفتن به خود</strong>، <strong>۳. مسئولیت تلاش نه نتیجه</strong>) به‌عنوان نمونه‌های سیر کلی محتوایی که در ۳ روز روی آن کار می‌شود.
+                                </li>
+                                <li class="bg-amber-50/80 p-2.5 rounded-xl border border-amber-200 text-amber-950">
+                                    <strong>محورهای ثابت محتوایی هر سال:</strong> موضوعات ثابت که هرساله باید در برنامه‌ها روی آن‌ها کار شود عبارت‌اند از: <strong>شهدا، احکام، مناجات، قرآن و اهل بیت (علیهم‌السلام)</strong>.
+                                </li>
+                                <li><strong>انتخاب سرود، صوت‌ها و کلیپ‌های مناسب موقعیت‌ها:</strong> انتخاب و سرودن سرود هم‌خوانی اعتکاف، انتخاب مناجات‌های سحر (مانند مناجات سیدرضا نریمانی «نفس تو سینم غم گرفته»)، نواهای بیدارباش و مناجات با امام زمان (عج) (مانند مداحی «خوابم بیدارم کن» محمود کریمی)، مداحی‌های شور و جوان‌پسند پیش از مراسمات، کلیپ معرفی شهید محوری، صوت‌های تفکر پیش از خواب (مانند صوت‌های شهید حاج قاسم سلیمانی و شهید آوینی «عقل معاد»)، دکلمه‌های مناجاتی هنگام خواب و کلیپ‌های اعتقادی و بصیرتی (حاج آقا راجی، پناهیان و KHAMENEI.IR) همراه با بایگانی فایل‌های خام در کنار کتاب کار.</li>
+                                <li>هماهنگی جهت حضور اساتید شاخص معنوی به‌عنوان «استاد و مراد» در جمع معتکفین و برپایی <strong>تریبون آزاد پرسش و پاسخ و نقد</strong> با حضور طلاب مجهز به ابزارهای پژوهشی و معرفی منابع پاسخ‌گویی (مانند اسلام‌کوئست و مرکز ملی پاسخگویی، خط ۰۹۶۴۰۰).</li>
                             </ul>
                         </div>
 
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100 space-y-2">
-                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2"><i data-lucide="file-text" class="w-4 h-4 text-brand-600"></i> واحد محتوایی</h3>
-                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
-                                <li>تعیین اهداف کلان، انتخاب محور، شهید محوری، شعار و سرود دوره.</li>
-                                <li>آماده‌سازی محتوای صوتی و تصویری (همراه با بایگانی فایل‌های خام کاربرگ‌ها).</li>
-                                <li>حضور حداکثری در بین معتکفین جهت شنیدن پیشنهادها و ارزیابی واحدها.</li>
-                                <li>توجیه معتکفین و خدام نسبت به معارف و احکام (به‌ویژه عدم معطلی خارج از مسجد).</li>
-                                <li>دعوت از اساتید شاخص معنوی به‌عنوان «استاد و مراد» برای انس دانش‌آموزان.</li>
+                        <!-- دوم: واحد مربیان -->
+                        <div class="bg-brand-50/50 rounded-2xl p-4 sm:p-5 border border-brand-100 space-y-2.5">
+                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="users" class="w-4 h-4 text-brand-600 shrink-0"></i> دوم: واحد مربیان</h3>
+                            <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <li>گزینش، هماهنگی (حداقل از دو ماه قبل از اعتکاف) و تأمین مربیان اعتکاف (مربیان حلقات، کارگاه‌ها و گعده‌ها) با همکاری معاونت نیروی انسانی؛ ترجیحاً اقدام از طریق ارگان‌های رسمی و اشخاص متعارف.</li>
+                                <li><code>*</code> برگزاری جلسات توجیهی و آموزشی مستمر برای مربیان (به‌ویژه یک هفته مانده به اعتکاف) جهت تبیین دقیق شرح وظایف، محتوا و ایجاد وحدت رویه میان آنان.</li>
+                                <li>تشکیل <strong>تیم اجرای نامحسوس (قانون همنوایی)</strong> متشکل از طلاب، دانشجویان و دانش‌آموزان متنوع (به ازای هر ۷ نفر یک نفر) برای جریان انداختن مطالعه، نماز شب و مشارکت بدون اجبار.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100 space-y-2">
-                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2"><i data-lucide="users" class="w-4 h-4 text-brand-600"></i> واحد مربیان</h3>
-                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
-                                <li>گزینش و هماهنگی مربیان (حلقات، کارگاه‌ها و گعده‌ها) حداقل <strong>دو ماه قبل</strong> با همکاری نیروی انسانی؛ ترجیحاً از طریق ارگان‌های رسمی.</li>
-                                <li><code>*</code> برگزاری جلسات توجیهی مستمر (به‌ویژه یک هفته مانده به اعتکاف) جهت تبیین شرح وظایف و ایجاد وحدت رویه.</li>
+                        <!-- سوم: واحد تشریفات -->
+                        <div class="bg-brand-50/50 rounded-2xl p-4 sm:p-5 border border-brand-100 space-y-2.5">
+                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="award" class="w-4 h-4 text-brand-600 shrink-0"></i> سوم: واحد تشریفات</h3>
+                            <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <li>دعوت از مدعوین برنامه‌ها و مراسمات (سخنرانان، مداحان، راویان و اساتید) و مطالبه دقیق و برنامه‌ریزی‌شده از آنان.</li>
+                                <li><strong>تدوین و نصب سین ۳ روزه کامل اعتکاف</strong> در فضای مراسم و تابلوها (نمونه اجرایی در <a href="#appendix-1" class="text-brand-700 font-bold underline">پیوست ۱: سین ۱۴۰۳</a>).</li>
+                                <li><code>*</code> استقبال، همراهی و پذیرایی اختصاصی از مدعوین و مهمانان ویژه در بدو ورود تا خروج از مسجد.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-brand-50/50 rounded-2xl p-5 border border-brand-100 space-y-2">
-                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2"><i data-lucide="gift" class="w-4 h-4 text-brand-600"></i> واحد اقلام</h3>
-                            <ul class="list-disc list-inside space-y-1.5 text-sm text-slate-700 leading-relaxed">
-                                <li>برنامه‌ریزی جهت تأمین بسته معرفتی، هدایای فرهنگی و لوازم مصرفی حلقه‌ها.</li>
-                                <li><code>*</code> زمان‌بندی دقیق توزیع هدایا متناسب با هر ویژه برنامه (غرفه‌های فرهنگی در طول مراسم‌ها کاملاً بسته و در ساعات غیرمراسم باز باشند).</li>
+                        <!-- چهارم: واحد اقلام -->
+                        <div class="bg-brand-50/50 rounded-2xl p-4 sm:p-5 border border-brand-100 space-y-2.5">
+                            <h3 class="font-extrabold text-brand-950 flex items-center gap-2 text-sm sm:text-base"><i data-lucide="gift" class="w-4 h-4 text-brand-600 shrink-0"></i> چهارم: واحد اقلام</h3>
+                            <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                                <li>برنامه‌ریزی برای تأمین بسته معرفتی، هدایای فرهنگی (قرآن جیبی/پالتویی، پلاک شهید، دفترچه دل‌نوشته، سربند، پیکسل، عهدنامه و...) و لوازم مصرفی حلقه‌ها.</li>
+                                <li><code>*</code> دسته‌بندی، بسته‌بندی و زمان‌بندی دقیق توزیع هدایا متناسب با هر ویژه برنامه (و بسته بودن کامل غرفه‌های فرهنگی در زمان اجرای مراسم‌ها و باز بودن در غیر آن).</li>
                             </ul>
                         </div>
                     </div>
 
                     <!-- سیاست‌ها و ملاک‌های مدعوین -->
                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                            <h3 class="font-bold text-slate-900 text-base">سیاست‌ها و اصول برنامه‌های فرهنگی</h3>
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-3">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">سیاست‌ها و اصول برنامه‌های فرهنگی</h3>
                             <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
                                 <li>برنامه‌ریزی برای تمام لحظات (اگر برنامه ندهیم، دانش‌آموز برای ما برنامه‌ریزی می‌کند) و اجرای ایده‌های نو در هر سال.</li>
                                 <li>باشکوه و خلاقانه بودن برنامه‌ها در شأن نوجوانان.</li>
-                                <li>موقعیت‌شناسی (پرهیز از برنامه‌های سنگین در ساعات اوج روزه‌داری) و رعایت کامل حدود شرعی مسجد.</li>
-                                <li>افزایش برنامه‌های معنوی و اشک‌دار (به‌ویژه مناجات سحر و عزاداری).</li>
-                                <li>تنظیم دقیق خواب شبانه و جلوگیری از ایجاد زمان مرده بین سحری و اذان صبح (استراحت اصلی بعد از نماز صبح تا پیش از ظهر).</li>
-                                <li><strong>نکته ساختاری:</strong> ایجاد واحد مجزای «مراسمات» در چارت صحیح نیست؛ زیرا تمرکز صوت و نور را از کل فضای اعتکاف می‌گیرد.</li>
+                                <li>موقعیت‌شناسی (پرهیز از برنامه‌های سنگین در ساعات اوج روزه‌داری؛ اختصاص بعدازظهرها به پخش کلیپ و کارهای کم‌انرژی و انتقال برنامه‌های اصلی به پس از افطار) و رعایت کامل حدود شرعی مسجد.</li>
+                                <li>افزایش برنامه‌های معنوی و اشک‌دار (به‌ویژه مناجات سحر و عزاداری) و ایجاد توازن میان اوج غم، شادی، هیجان و تفکر (پرهیز از ادبیات صرفاً خوفی و ناامیدکننده).</li>
+                                <li>تنظیم دقیق خواب شبانه و جلوگیری از زمان مرده بین سحری و اذان صبح (بیدارباش صبح ساعت ۱۰، پرهیز از بیدار کردن اجباری ساعت ۷ صبح برای ادعیه طولانی و سبک گرفتن اعمال روز سوم).</li>
+                                <li><strong>نکته ساختاری:</strong> ایجاد واحد مجزای «مراسمات» در چارت صحیح نیست؛ زیرا تمرکز صوت و نور را از کل فضای اعتکاف به بخش خاصی معطوف می‌کند.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-3">
-                            <h3 class="font-bold text-slate-900 text-base">ملاک‌های انتخاب مدعوین (سخنران و مداح)</h3>
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-3">
+                            <h3 class="font-bold text-slate-900 text-sm sm:text-base">ملاک‌های انتخاب مدعوین (سخنران، مداح و مجری)</h3>
                             <ul class="list-disc list-inside space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
-                                <li>جوان یا جوان‌پسند بودن و داشتن ظاهری آراسته.</li>
+                                <li>جوان یا جوان‌پسند بودن و داشتن ظاهری آراسته (سخنرانی حداکثر ۲۵ دقیقه با لحن صمیمی).</li>
                                 <li>توانایی اثرگذاری عاطفی و احساسی بر نوجوانان.</li>
-                                <li>تسلط بر قالب‌های نوین سخنرانی؛ <strong>مداحان می‌بایست از میان مداحان خود هیأت انتخاب شوند.</strong></li>
+                                <li>تسلط بر قالب‌های نوین سخنرانی و استفاده از اذانگو و قاری خوش‌صدا؛ <strong>مداحان می‌بایست از میان مداحان خود هیأت انتخاب شوند.</strong></li>
                                 <li>ماندگاری در مسجد پس از پایان سخنرانی برای پرسش و پاسخ.</li>
-                                <li>محور قرار دادن شهدا (به‌ویژه شهید محوری انتخاب‌شده دوره).</li>
+                                <li>بهره‌گیری از <strong>مجری مجرب و خلاق</strong> مجهز به بازی‌ها و کلیپ‌های جایگزین برای مدیریت لحظات تأخیر غذا یا سخنران.</li>
                                 <li>پرهیز از ایجاد مقایسه یا رقابت ناسالم میان دانش‌آموزان.</li>
                             </ul>
                         </div>
                     </div>
 
-                    <!-- بانک ۲۸ ایده اجرایی فرهنگی (بازشونده / آکاردئون یا گرید) -->
+                    <!-- بانک ۳۲ ایده اجرایی فرهنگی -->
                     <div class="space-y-3">
-                        <div class="flex items-center justify-between">
-                            <h3 class="text-lg font-extrabold text-brand-900 flex items-center gap-2">
-                                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500"></i>
-                                بانک ۲۸ ایده و پیشنهاد عملیاتی فرهنگی
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <h3 class="text-base sm:text-lg font-extrabold text-brand-900 flex items-center gap-2">
+                                <i data-lucide="lightbulb" class="w-5 h-5 text-amber-500 shrink-0"></i>
+                                بانک ۳۲ ایده و پیشنهاد عملیاتی فرهنگی
                             </h3>
                             <button onclick="toggleIdeas()" id="toggleIdeasBtn" class="text-xs font-bold text-brand-600 hover:text-brand-800 bg-brand-50 px-3 py-1.5 rounded-xl transition no-print">
                                 نمایش/بستن جزئیات ایده‌ها
@@ -796,19 +831,23 @@
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60"><strong>۲۶. کاربرگ و نقشه گنج:</strong> اهدای کاربرگ حدیث نفس و مأموریت‌های تیمی همراه با مسابقه.</div>
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60"><strong>۲۷. آیینه در میان شهدا:</strong> نصب آیینه در قاب عکس شهدا تا نوجوان تصویر خود را میان شهدا ببیند.</div>
                             <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/60"><strong>۲۸. تقدیر پایانی:</strong> تجلیل از خادمان اعتکاف، امام جماعت و خادم مسجد.</div>
+                            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80"><strong>۲۹. جشن تولد متولدین ماه:</strong> تهیه کیک مشترک برای دانش‌آموزان متولد همان ماه شمسی جهت ثبت خاطره ماندگار.</div>
+                            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80"><strong>۳۰. تابلوی دل‌نوشته، تابلوی عهد و دفتر انتقادات:</strong> نصب تابلوی دل‌نوشته (با حاشیه‌کشی ابری)، تابلوی عهد مخفی با امام زمان (عج) و دفتر انتقادات بی‌نام در خروجی.</div>
+                            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80"><strong>۳۱. ورزش صبحگاهی ریتمیک و نمایشگاه دستاوردها:</strong> ۱۰ دقیقه نرمش کششی سرپا ساعت ۱۰ صبح با کلیپ‌های انگیزشی و برپایی نمایشگاه پوستر پیشرفت‌های ایران.</div>
+                            <div class="p-3.5 rounded-xl bg-amber-50/60 border border-amber-200/80"><strong>۳۲. بازی‌های گروهی مجاز در شأن مسجد:</strong> اجرای بازی‌های کم‌هزینه و پرهیجان (گل یا پوچ، دست روی زمین، لوله تا مقصد، زو، انتقال حدیث، تله‌پاتی و اعصاب‌سنج) بدون تحرک‌های خلاف شأن مسجد.</div>
                         </div>
                     </div>
 
                     <!-- اقلام فرهنگی، قالب‌ها و مربیان -->
                     <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
                             <h4 class="font-extrabold text-brand-900">اقلام و هدایای فرهنگی</h4>
                             <p><strong>ابزارها:</strong> ماژیک، وایت‌برد، فلش، برد فرهنگی، چسب، کاتر، بسته‌های پرده‌خوانی و فیلم عمار، بازی فکری.</p>
                             <p><strong>هدایا:</strong> دستمال اشک، قاب شاسی، پیکسل، سجاده و تسبیح، عبا، چفیه، حوله.</p>
                             <p><strong>بسته معرفتی:</strong> کتاب، کاربرگ‌ها، کیف، خودکار، سربند، عکس شهید، چک‌لیست مراقبه.</p>
                         </div>
 
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
                             <h4 class="font-extrabold text-brand-900">قالب‌های پنج‌گانه برنامه</h4>
                             <ul class="list-disc list-inside space-y-1 text-slate-700">
                                 <li><strong>حلقه‌ها:</strong> ۱۰ تا ۱۵ نفر (تقسیم به تیم‌های ۳-۴ نفره).</li>
@@ -819,14 +858,14 @@
                             </ul>
                         </div>
 
-                        <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
+                        <div class="bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/70 space-y-2 text-xs sm:text-sm">
                             <h4 class="font-extrabold text-brand-900">ضوابط و وظایف مربیان</h4>
                             <ul class="list-disc list-inside space-y-1 text-slate-700">
-                                <li>هماهنگی ۲ ماه قبل و توجیه ۱ هفته قبل؛ الزام به معتکف بودن.</li>
-                                <li>همراهی در مراسم‌ها، هدایت کاربرگ‌ها و ارزیابی تیم‌ها.</li>
-                                <li>شکستن شرم کاذب در بیان احکام جنابت و احتلام در روز اول.</li>
-                                <li>استفاده از <strong>تلفن همراه ساده (کلیدی)</strong>.</li>
-                                <li>تذکر مستمر عدم معطلی دانش‌آموزان خارج از مسجد و پرهیز از شکستن تخمه.</li>
+                                <li>هماهنگی ۲ ماه قبل و توجیه ۱ هفته قبل؛ حضور بخش عمده مربیان به‌صورت معتکف و تعدادی غیرمعتکف برای پشتیبانی حیاط و مسیر سرویس‌ها.</li>
+                                <li>همراهی در مراسم‌ها، هدایت کاربرگ‌ها، دفترچه شخصی و ارزیابی تیم‌ها.</li>
+                                <li>شکستن شرم کاذب در بیان احکام ضروری (مانند غسل جنابت و احتلام) با مهربانی در اتاقک ورودی و حلقه‌های روز اول.</li>
+                                <li>استفاده از <strong>تلفن همراه ساده (کلیدی)</strong> (و سیم‌کارت رابط والدین) و حفظ پوشش آراسته و رسمی در طول سه روز.</li>
+                                <li>تذکر مستمر عدم معطلی دانش‌آموزان خارج از مسجد و کنترل تماس فیزیکی نامتعارف.</li>
                             </ul>
                         </div>
                     </div>
@@ -839,7 +878,7 @@
                             <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۲:</strong> انتخاب شهید محوری (ترجیحاً نوجوان)</div>
                             <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۳:</strong> انتخاب شعار و سرود دوره</div>
                             <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۴:</strong> تعیین مباحث کارگاه‌ها</div>
-                            <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۵:</strong> تدوین محتوا و کاربرگ حلقات</div>
+                            <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۵:</strong> تدوین سیر محتوایی و کاربرگ حلقات</div>
                             <div class="bg-white/10 p-3 rounded-xl"><strong>گام ۶:</strong> طراحی گعده‌ها (ترویج عادت‌های کوچک)</div>
                             <div class="sm:col-span-2 bg-white/10 p-3 rounded-xl"><strong>گام ۷:</strong> تهیه و آرشیو بسته‌های صوتی و تصویری دوره</div>
                         </div>
@@ -847,46 +886,46 @@
                 </section>
 
                 <!-- ۲. معاونت تدارکات -->
-                <section id="dept-logistics" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-emerald-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="dept-logistics" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-emerald-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="w-11 h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-lg">۲</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-emerald-600 text-white flex items-center justify-center font-black text-lg shrink-0">۲</span>
                         <div>
-                            <h2 class="text-2xl font-black text-slate-900">معاونت تدارکات</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت تدارکات</h2>
                             <p class="text-xs sm:text-sm text-slate-500">واحدها: سحری و افطاری | میان‌وعده | پذیرایی مراسمات | نظافت *</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 space-y-2">
-                            <h3 class="font-extrabold text-emerald-950">واحد سحری و افطاری</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-emerald-50/50 rounded-2xl p-4 sm:p-5 border border-emerald-100 space-y-2">
+                            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">واحد سحری و افطاری</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>اعلام منوی غذایی پیش از اعتکاف (به‌خاطر حساسیت‌های غذایی).</li>
-                                <li>پرهیز از غذاهای عطش‌آور (مثل کباب) در سحر و سرو ماست، سالاد، سبزی و دوغ.</li>
-                                <li>عقد قرارداد پخت با <strong>چند آشپزخانه مختلف</strong> (جلوگیری از خستگی آشپز، جذب آسان‌تر بانی، گرفتن تخفیف و کیفیت بالاتر).</li>
-                                <li>پیگیری از سر شب و تحویل غذا ۳۰ دقیقه قبل از مغرب و ۹۰ دقیقه قبل از اذان صبح.</li>
-                                <li>استفاده از ظروف آلومینیومی و جلوگیری از اسراف (بشقاب اضافه و توزیع غذای دست‌نخورده در گرم‌خانه‌ها).</li>
+                                <li>اعلام منوی غذایی پیش از اعتکاف (به‌خاطر حساسیت‌های غذایی) و <strong>ممنوعیت قبول نذری از افراد متفرقه و ناشناس</strong> برای حفظ امنیت غذایی.</li>
+                                <li>پرهیز از غذاهای عطش‌آور (کباب، تن ماهی، سرخ‌کردنی، سوسیس و نوشابه) در سحر و سرو افطاری سبک اولیه (عسل، خرما، پنیر، گردو و سبزی) همراه با ماست، سالاد و دوغ.</li>
+                                <li>عقد قرارداد پخت با <strong>چند آشپزخانه مختلف</strong> (جلوگیری از خستگی آشپز، جذب آسان‌تر بانی، گرفتن تخفیف و کیفیت بالاتر) و ثبت لوکیشن نزدیک‌ترین رستوران جایگزین.</li>
+                                <li>پیگیری از سر شب و چیدن کامل سفره پیش از اتمام نماز جماعت (تحویل ۳۰ دقیقه قبل از مغرب و ۹۰ دقیقه قبل از اذان صبح).</li>
+                                <li>استفاده از ظروف آلومینیومی و جلوگیری از اسراف (بشقاب اضافه و توزیع غذای دست‌نخورده در گرم‌خانه‌ها) و مشارکت دادن دانش‌آموزان در آماده‌سازی.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 space-y-2">
-                            <h3 class="font-extrabold text-emerald-950">واحد میان‌وعده</h3>
+                        <div class="bg-emerald-50/50 rounded-2xl p-4 sm:p-5 border border-emerald-100 space-y-2">
+                            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">واحد میان‌وعده</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>تأمین تنقلات سالم، میوه و خشکبار متنوع برای تمام معتکفین جهت جلوگیری از خرید از بیرون و رقابت طبقاتی میان حلقه‌ها.</li>
+                                <li>تأمین تنقلات سالم، میوه و خشکبار متنوع (پسته، بادام‌زمینی، پاپ‌کورن، سیب‌زمینی سرخ‌کرده، هندوانه یا بستنی) برای تمام معتکفین جهت جلوگیری از خرید از بیرون و رقابت طبقاتی میان حلقه‌ها.</li>
                                 <li>توزیع منظم میان‌وعده ۱ تا ۲ ساعت پس از افطار (در سرو سلف میوه، حتماً <strong>ظرف و کارد مناسب</strong> قرار داده شود).</li>
                             </ul>
                         </div>
 
-                        <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 space-y-2">
-                            <h3 class="font-extrabold text-emerald-950">واحد پذیرایی مراسمات</h3>
+                        <div class="bg-emerald-50/50 rounded-2xl p-4 sm:p-5 border border-emerald-100 space-y-2">
+                            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">واحد پذیرایی مراسمات</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>تدارک چای، شربت، شیرینی، کیک ولادت شب اول و موکب استقبال و بدرقه.</li>
-                                <li>سبک بودن پذیرایی شب پذیرش (به دلیل همراه داشتن خوراکی توسط دانش‌آموزان).</li>
+                                <li>تدارک چای، دمنوش، آب‌جوش دائم (از افطار تا سحر)، آب‌سردکن با لیوان یک‌بارمصرف، شربت، شیرینی، کیک ولادت شب اول و موکب استقبال و بدرقه.</li>
+                                <li>سبک بودن پذیرایی شب پذیرش (همراه با داشتن ساندویچ و بیسکویت ذخیره برای دانش‌آموزانی که سحری شب اول را فراموش کرده‌اند).</li>
                                 <li>سفره‌آرایی دلنشین و پررنگ (قرار دادن گلدان و وجود همیشگی <strong>چهارتخم</strong> در سفره‌ها).</li>
                             </ul>
                         </div>
 
-                        <div class="bg-emerald-50/50 rounded-2xl p-5 border border-emerald-100 space-y-2">
-                            <h3 class="font-extrabold text-emerald-950">واحد نظافت *</h3>
+                        <div class="bg-emerald-50/50 rounded-2xl p-4 sm:p-5 border border-emerald-100 space-y-2">
+                            <h3 class="font-extrabold text-emerald-950 text-sm sm:text-base">واحد نظافت *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li><code>*</code> نظارت بر نظافت مستمر صحن، آبدارخانه، خوابگاه و محیط پیرامونی.</li>
                                 <li><code>*</code> تقسیم کار نظافت سبک میان حلقه‌ها (با هماهنگی مربی و انتظامات) بدون اخلال در اعمال.</li>
@@ -897,18 +936,18 @@
                 </section>
 
                 <!-- ۳. معاونت تأمین -->
-                <section id="dept-supply" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-blue-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="dept-supply" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-blue-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="w-11 h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-lg">۳</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-blue-600 text-white flex items-center justify-center font-black text-lg shrink-0">۳</span>
                         <div>
-                            <h2 class="text-2xl font-black text-slate-900">معاونت تأمین</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت تأمین</h2>
                             <p class="text-xs sm:text-sm text-slate-500">واحدها: مالی | پشتیبانی | زیرساخت *</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 space-y-2">
-                            <h3 class="font-extrabold text-blue-950">واحد مالی</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-blue-50/50 rounded-2xl p-4 sm:p-5 border border-blue-100 space-y-2">
+                            <h3 class="font-extrabold text-blue-950 text-sm sm:text-base">واحد مالی</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li>پرهیز از حساب مشترک شخصی؛ تهیه درگاه پرداخت اختصاصی و بررسی دقیق فیش‌ها.</li>
                                 <li>شفاف‌سازی کامل ورودی و خروجی جمع‌آوری‌های شبکه‌ای و نهادها.</li>
@@ -917,130 +956,135 @@
                             </ul>
                         </div>
 
-                        <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 space-y-2">
-                            <h3 class="font-extrabold text-blue-950">واحد پشتیبانی</h3>
+                        <div class="bg-blue-50/50 rounded-2xl p-4 sm:p-5 border border-blue-100 space-y-2">
+                            <h3 class="font-extrabold text-blue-950 text-sm sm:text-base">واحد پشتیبانی</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li>دریافت آمار دقیق معتکفین، مربیان و کادر پیش از شروع.</li>
-                                <li>تأمین خرید یا امانی اقلام؛ از جمله <strong>هماهنگی جهت تأمین پتو و زیرانداز</strong>، ترموس، کلمن و دیگ.</li>
-                                <li><strong>هماهنگی با نهادهای شهری</strong> (اورژانس، آتش‌نشانی، راهنمایی و رانندگی، شهرداری و اتوبوسرانی).</li>
+                                <li>تأمین خرید یا امانی اقلام؛ از جمله <strong>هماهنگی جهت تأمین پتو و زیرانداز</strong>، دمپایی یک‌شکل به تعداد کافی برای سرویس‌ها، حوله، مسواک و شامپوهای کوچک تک‌نفره.</li>
+                                <li><strong>هماهنگی با نهادهای شهری</strong> (اورژانس، آتش‌نشانی، راهنمایی و رانندگی برای مدیریت ترافیک والدین هنگام خروج، شهرداری و اتوبوسرانی).</li>
                                 <li><code>*</code> مدیریت انبار، تحویل و تحول پتوها و رفع کمبودهای حین برگزاری.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-blue-50/50 rounded-2xl p-5 border border-blue-100 space-y-2">
-                            <h3 class="font-extrabold text-blue-950">واحد زیرساخت *</h3>
+                        <div class="bg-blue-50/50 rounded-2xl p-4 sm:p-5 border border-blue-100 space-y-2">
+                            <h3 class="font-extrabold text-blue-950 text-sm sm:text-base">واحد زیرساخت *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li><code>*</code> رفع نواقص فنی مسجد (سرویس‌ها، حمام، آب گرم، گرمایش/سرمایش، آبدارخانه).</li>
-                                <li><code>*</code> <strong>جانمایی و تفکیک فضای خواب (خوابگاه)</strong> حلقه‌ها (دور از مسیر سرویس بهداشتی)، <strong>اتاق استراحت کادر و مکان خواب خدام</strong> و <strong>فضای مطالعه</strong>.</li>
-                                <li><code>*</code> تأمین کپسول آتش‌نشانی و علامت‌گذاری حیطه شرعی مسجد.</li>
-                                <li><code>*</code> تأمین بیسیم (با توجیه کامل کادر) و هماهنگی پایداری برق و آب.</li>
+                                <li><code>*</code> رفع نواقص فنی مسجد (نوسازی و نظافت کامل سرویس‌ها، حمام، آب گرم، گرمایش/سرمایش سرویس و صحن، آبدارخانه و جاکفشی).</li>
+                                <li><code>*</code> <strong>جانمایی و تفکیک فضای خواب (خوابگاه)</strong> حلقه‌ها (تفکیک بخش گرمایی‌ها و سرمایی‌ها و دور از مسیر سرویس بهداشتی)، <strong>اتاق استراحت کادر و مکان خواب خدام</strong> و <strong>فضای مطالعه</strong>.</li>
+                                <li><code>*</code> تأمین تجهیزات ایمنی، کپسول آتش‌نشانی و علامت‌گذاری حیطه شرعی مسجد.</li>
+                                <li><code>*</code> تأمین بیسیم (با توجیه کامل کادر) و هماهنگی پایداری برق، آب و گاز.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <!-- ۴. معاونت فضاسازی -->
-                <section id="dept-decor" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-purple-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="dept-decor" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-purple-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="w-11 h-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-black text-lg">۴</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-purple-600 text-white flex items-center justify-center font-black text-lg shrink-0">۴</span>
                         <div>
-                            <h2 class="text-2xl font-black text-slate-900">معاونت فضاسازی</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت فضاسازی</h2>
                             <p class="text-xs sm:text-sm text-slate-500">واحدها: صوت | برق و نور * | تزئینات | تصویر</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 space-y-2">
-                            <h3 class="font-extrabold text-purple-950">واحد صوت</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-purple-50/50 rounded-2xl p-4 sm:p-5 border border-purple-100 space-y-2">
+                            <h3 class="font-extrabold text-purple-950 text-sm sm:text-base">واحد صوت</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>تأمین تجهیزات صوتی مسجد و حسینیه (حداقل دو میکروفون و کابل‌های سالم).</li>
-                                <li>نصب <strong>سیستم صوت جداگانه برای فضای خواب</strong> جهت مناجات خاموشی و بیدارباش.</li>
+                                <li>تأمین سیستم صوت باکیفیت (دایناکورد) برای مسجد و حسینیه و پرهیز از اکوهای نامناسب قدیمی.</li>
+                                <li>نصب <strong>سیستم صوت جداگانه برای فضای خواب</strong> جهت مناجات بسیار ملایم سحر و بیدارباش.</li>
                                 <li>استقرار دائمی مسئول صوت، رعایت آسایش همسایگان و دریافت تذکرات صرفاً از یک رابط.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 space-y-2">
-                            <h3 class="font-extrabold text-purple-950">واحد برق و نور *</h3>
+                        <div class="bg-purple-50/50 rounded-2xl p-4 sm:p-5 border border-purple-100 space-y-2">
+                            <h3 class="font-extrabold text-purple-950 text-sm sm:text-base">واحد برق و نور *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li><code>*</code> روشنایی مناسب صحن، <strong>فضای مطالعه</strong> و نورپردازی تصویربرداری.</li>
-                                <li><code>*</code> کم کردن چراغ‌ها هنگام روایت‌گری و <strong>کم کردن نور تلویزیون‌ها در مراسمات عزاداری</strong>.</li>
+                                <li><code>*</code> روشنایی کامل و پرنور صحن، مسیر حیاط تا سرویس‌ها (جهت امنیت شبانه) و <strong>فضای مطالعه</strong>.</li>
+                                <li><code>*</code> نصب <strong>نورپردازی سبز معنوی</strong> در محراب و جلوی مسجد برای نماز شب و نیمه‌خاموش کردن چراغ‌ها در ساعت تفکر و روایت‌گری.</li>
                                 <li><code>*</code> مسدود کردن پریزهای برق عمومی (با نصب جملات طنز) جهت منع شارژ موبایل.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 space-y-2">
-                            <h3 class="font-extrabold text-purple-950">واحد تزئینات</h3>
+                        <div class="bg-purple-50/50 rounded-2xl p-4 sm:p-5 border border-purple-100 space-y-2">
+                            <h3 class="font-extrabold text-purple-950 text-sm sm:text-base">واحد تزئینات</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>فضاسازی بیرونی (طاق نصرت، ریسه، پرچم، عکس‌های سال قبل، موکب).</li>
-                                <li>دکور جایگاه متناسب با مناسبت‌ها، ماکت شهدا، سنگر خلوت، <strong>تجهیز فضای مطالعه آرام</strong>، صندوق جریمه گناه و خوش‌بو کردن مسجد.</li>
-                                <li><strong>جانمایی، چیدمان و پهن کردن پتوها</strong> پیش از شروع هر برنامه.</li>
+                                <li>فضاسازی بیرونی (طاق نصرت، ریسه، پرچم، عکس‌های سال قبل، موکب) و عطرآگین کردن درب ورودی با عطرهای ملایم و جوان‌پسند.</li>
+                                <li>دکور جایگاه متناسب با مناسبت‌ها، ماکت شهدا، سنگر خلوت، <strong>تجهیز فضای مطالعه آرام</strong>، تابلوهای چوبی جبهه‌ای و صندوق جریمه گناه.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-purple-50/50 rounded-2xl p-5 border border-purple-100 space-y-2">
-                            <h3 class="font-extrabold text-purple-950">واحد تصویر</h3>
+                        <!-- واحد تصویر اصلاح‌شده بر اساس وظایف نمایشگر و ویدئووال -->
+                        <div class="bg-purple-50/50 rounded-2xl p-4 sm:p-5 border border-purple-100 space-y-2">
+                            <h3 class="font-extrabold text-purple-950 text-sm sm:text-base">واحد تصویر</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>تکمیل تجهیزات تصویربرداری و تهیه آرشیو روزانه بدون ایجاد مزاحمت برای حال معنوی بچه‌ها.</li>
-                                <li>مصاحبه هدفمند با معتکفین و عکس دسته‌جمعی روز اول جهت چاپ و قاب کردن.</li>
-                                <li>حضور تدوینگر و اکران تیزر خلاصه اعتکاف در شب پایانی.</li>
+                                <li>تأمین، نصب و راه‌اندازی <strong>تلویزیون، ویدئووال و ویدئوپروژکتور</strong> در مسجد و سالن مراسمات.</li>
+                                <li>مدیریت و اپراتوری نمایشگرها در طول برنامه‌ها، مراسمات، کارگاه‌ها و سینما اعتکاف، و <strong>کم کردن نور تلویزیون‌ها و نمایشگرها در مراسمات عزاداری</strong>.</li>
+                                <li>جمع‌آوری، دسته‌بندی و طراحی گرافیکی و بصری محتوای قابل پخش بر روی نمایشگرها و ویدئووال متناسب با هر بخش از برنامه.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <!-- ۵. معاونت روابط عمومی -->
-                <section id="dept-pr" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-pink-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="dept-pr" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-pink-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="w-11 h-11 rounded-2xl bg-pink-600 text-white flex items-center justify-center font-black text-lg">۵</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-pink-600 text-white flex items-center justify-center font-black text-lg shrink-0">۵</span>
                         <div>
-                            <h2 class="text-2xl font-black text-slate-900">معاونت روابط عمومی</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت روابط عمومی</h2>
                             <p class="text-xs sm:text-sm text-slate-500">واحدها: تبلیغات | روابط عمومی | تولیدات * | فضای مجازی</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-pink-50/50 rounded-2xl p-5 border border-pink-100 space-y-2">
-                            <h3 class="font-extrabold text-pink-950">واحد تبلیغات</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-pink-50/50 rounded-2xl p-4 sm:p-5 border border-pink-100 space-y-2">
+                            <h3 class="font-extrabold text-pink-950 text-sm sm:text-base">واحد تبلیغات</h3>
                             <p>طراحی و توزیع اقلام تبلیغاتی محیطی نوجوان‌پسند (بنر، پوستر، تراکت، بیلبورد و بروشور) در مدارس، مساجد و معابر.</p>
                         </div>
 
-                        <div class="bg-pink-50/50 rounded-2xl p-5 border border-pink-100 space-y-2">
-                            <h3 class="font-extrabold text-pink-950">واحد روابط عمومی</h3>
-                            <p>اطلاع‌رسانی به خانواده‌ها (با هماهنگی نیروی انسانی) برای جلسه پیش از اعتکاف و مراسم استقبال/وداع، و ارتباط با صداوسیما و رسانه‌ها.</p>
-                        </div>
-
-                        <div class="bg-pink-50/50 rounded-2xl p-5 border border-pink-100 space-y-2">
-                            <h3 class="font-extrabold text-pink-950">واحد تولیدات *</h3>
+                        <div class="bg-pink-50/50 rounded-2xl p-4 sm:p-5 border border-pink-100 space-y-2">
+                            <h3 class="font-extrabold text-pink-950 text-sm sm:text-base">واحد روابط عمومی</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li><code>*</code> ارائه <strong>تقویم محتوایی، ایده‌ها و فعالیت‌های رسانه‌ای به دبیر اجرایی</strong> پیش از شروع.</li>
-                                <li><code>*</code> طراحی هویت بصری، پوسترها، کارت‌ها، کاربرگ‌ها و نقشه گنج و <strong>بایگانی فایل‌های خام لایه‌باز در کنار کتاب کار</strong>.</li>
-                                <li><code>*</code> تولید موشن‌گرافیک و کلیپ‌های انگیزشی.</li>
+                                <li>برقراری ارتباط مؤثر با خانواده‌ها (با هماهنگی نیروی انسانی)، رایزنی با چهره‌های شاخص و سلبریتی‌های بومی و صداوسیمای استانی برای اطلاع‌رسانی و ساخت مستند.</li>
+                                <li><strong>مستندسازی، عکاسی و فیلم‌برداری کامل از رویداد:</strong> تکمیل تجهیزات تصویربرداری (چند دوربین، سه‌پایه و...) و به‌کارگیری <strong>دانش‌آموزان خبرنگار دارای کارت</strong> در کنار تیم اصلی برای ثبت لحظات ناب بدون شکستن خلوت افراد.</li>
+                                <li>انجام مصاحبه‌های هدفمند (حداقل ۵۰ نفر)، ثبت عکس پروفایل و عکس دسته‌جمعی روز اول جهت چاپ و اهدا، و رعایت ممنوعیت عکاسی از خوراکی‌ها یا وضعیت نامناسب خواب و پوشش دانش‌آموزان.</li>
+                                <li>حضور تدوینگر در محل جهت ساخت و اکران تیزر خلاصه و پشت‌صحنه اعتکاف در شب پایانی و تولید کلیپ‌های روایت تحول فردی (با زیرنویس چندزبانه) پس از مراسم.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-pink-50/50 rounded-2xl p-5 border border-pink-100 space-y-2">
-                            <h3 class="font-extrabold text-pink-950">واحد فضای مجازی</h3>
+                        <div class="bg-pink-50/50 rounded-2xl p-4 sm:p-5 border border-pink-100 space-y-2">
+                            <h3 class="font-extrabold text-pink-950 text-sm sm:text-base">واحد تولیدات *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>راه‌اندازی سامانه پیامکی اختصاصی (تحت پروتکل ارتباطی معاونت نیروی انسانی).</li>
-                                <li>اطلاع‌رسانی در کانال‌های مدارس و مدیریت کانال/صفحه گزارش‌دهی روزانه به اولیا.</li>
+                                <li><code>*</code> ارائه <strong>تقویم محتوایی، ایده‌ها و فعالیت‌های رسانه‌ای به دبیر اجرایی</strong> پیش از شروع.</li>
+                                <li><code>*</code> طراحی هویت بصری، پوسترها، کارت‌ها، کاربرگ‌ها و نقشه گنج و <strong>بایگانی فایل‌های خام لایه‌باز در کنار کتاب کار</strong>.</li>
+                                <li><code>*</code> تولید تیزر سینمایی و جذاب پیش از اعتکاف (در نسخه‌های کامل، استوری و اینستاگرامی) با محوریت روایت دانش‌آموزان دوره‌های قبل.</li>
+                            </ul>
+                        </div>
+
+                        <div class="bg-pink-50/50 rounded-2xl p-4 sm:p-5 border border-pink-100 space-y-2">
+                            <h3 class="font-extrabold text-pink-950 text-sm sm:text-base">واحد فضای مجازی</h3>
+                            <ul class="list-disc list-inside space-y-1.5">
+                                <li>راه‌اندازی سامانه پیامکی اختصاصی و <strong>کانال ویژه والدین</strong> (جهت تبیین قوانین، جذب نذورات و ارسال گزارش تصویری منظم روزانه برای کاهش تماس‌های نگران‌کننده اولیا).</li>
+                                <li>اطلاع‌رسانی در کانال‌های مدارس (شاد، ایتا، بله و...) و ترغیب دانش‌آموزان به روایت‌گری سالم اعتکاف در صفحات شخصی خود.</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <!-- ۶. معاونت نظم و آرایش -->
-                <section id="dept-discipline" class="searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-rose-600 border-x border-b border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="dept-discipline" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border-t-4 border-rose-600 border-x border-b border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex items-center gap-3 border-b border-slate-100 pb-4">
-                        <span class="w-11 h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black text-lg">۶</span>
+                        <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-rose-600 text-white flex items-center justify-center font-black text-lg shrink-0">۶</span>
                         <div>
-                            <h2 class="text-2xl font-black text-slate-900">معاونت نظم و آرایش *</h2>
+                            <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت نظم و آرایش *</h2>
                             <p class="text-xs sm:text-sm text-slate-500">واحدها: ثبت‌نام | پذیرش * | انتظامات | پزشکی و بهداشتی</p>
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-rose-50/50 rounded-2xl p-5 border border-rose-100 space-y-2">
-                            <h3 class="font-extrabold text-rose-950">واحد ثبت‌نام</h3>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-rose-50/50 rounded-2xl p-4 sm:p-5 border border-rose-100 space-y-2">
+                            <h3 class="font-extrabold text-rose-950 text-sm sm:text-base">واحد ثبت‌نام</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li>اجرای ثبت‌نام در دو مرحله (پیش‌ثبت‌نام و ثبت‌نام نهایی) با کادر خوش‌برخورد.</li>
                                 <li><strong>بستن پرونده ثبت‌نام یک هفته قبل از اعتکاف</strong> مطابق ظرفیت مسجد (<a href="#gantt-chart" class="text-rose-700 font-bold underline">گانت‌چارت</a>) و تدبیر برای ثبت‌نام‌های «دم آخری».</li>
@@ -1048,47 +1092,47 @@
                             </ul>
                         </div>
 
-                        <div class="bg-rose-50/50 rounded-2xl p-5 border border-rose-100 space-y-2">
-                            <h3 class="font-extrabold text-rose-950">واحد پذیرش *</h3>
+                        <div class="bg-rose-50/50 rounded-2xl p-4 sm:p-5 border border-rose-100 space-y-2">
+                            <h3 class="font-extrabold text-rose-950 text-sm sm:text-base">واحد پذیرش *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li><code>*</code> آغاز پذیرش پس از نماز مغرب و عشاء و تمرکز اصلی از ساعت ۱۱ شب به بعد با سه میز مجزا و ثبت لحظه‌ای در سامانه اکسل.</li>
-                                <li><code>*</code> بازرسی وسایل به دور از چشم عموم؛ <strong>گوشی موبایل در مسجد تحویل گرفته نشود</strong> و با اخذ تعهدنامه به والدین تحویل داده شود (یا در ضرورت با قبض رسید تحویل گردد).</li>
-                                <li>مدیریت امانات و نگهداری اقلام تحویلی.</li>
+                                <li><code>*</code> آغاز پذیرش در بازه زمانی مشخص (مثلاً ۷ تا ۱۰ شب برای مراسم شب اول و تمرکز اصلی از ۱۱ شب به بعد) با سه میز مجزا و ثبت لحظه‌ای در سامانه اکسل.</li>
+                                <li><code>*</code> ایجاد <strong>اتاقک ورودی اختصاصی</strong> جهت پذیرش تک‌نفره، امضای قوانین، تحویل بسته فرهنگی و تذکر محترمانه غسل واجب با لبخند و مهربانی.</li>
+                                <li><code>*</code> بازرسی وسایل به دور از چشم عموم؛ <strong>گوشی موبایل هوشمند در مسجد تحویل گرفته نشود</strong> و به والدین بازگردانده شود (و در صورت ضرورت در باکس امانات نگهداری و صرفاً در ساعات مشخص و مکان تعیین‌شده زیر نظر مربی استفاده شود).</li>
                             </ul>
                         </div>
 
-                        <div class="bg-rose-50/50 rounded-2xl p-5 border border-rose-100 space-y-2">
-                            <h3 class="font-extrabold text-rose-950">واحد انتظامات</h3>
+                        <div class="bg-rose-50/50 rounded-2xl p-4 sm:p-5 border border-rose-100 space-y-2">
+                            <h3 class="font-extrabold text-rose-950 text-sm sm:text-base">واحد انتظامات</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>تدوین قوانین مکتوب برای هر مکان و استقرار نیروهای «سرسنگین» (ترجیحاً سن بالا و غیرمعمم برای تذکرات).</li>
+                                <li>تدوین قوانین مکتوب برای هر مکان و استقرار <strong>تیم انتظامات علنی و نامحسوس (مخفی)</strong> متشکل از نیروهای «سرسنگین» و خوش‌برخورد.</li>
                                 <li><strong>تذکر مستمر عدم معطلی در فضاهای خارج از مسجد</strong> (حیاط، سرویس‌ها و راهروها) جهت حفظ صحت اعتکاف.</li>
-                                <li><strong>جانمایی دقیق جای خواب هر حلقه و فرد</strong> و نظارت بر سکوت کامل خوابگاه.</li>
-                                <li>اجرای قانون <strong>جمع‌آوری پتو و پوشیدن لباس رسمی</strong> در زمان بیداری.</li>
-                                <li>عدم دخالت سایر واحدها در کار انتظامات (هرگونه تذکر کادر صرفاً از طریق مربی حلقه).</li>
+                                <li><strong>ممنوعیت اکید خروج از مسجد بدون تماس و پیامک تأیید والدین</strong> (حتی در موارد اضطراری) و کنترل دقیق ورود و خروج.</li>
+                                <li><strong>جانمایی، چیدمان و پهن کردن پتوها پیش از شروع برنامه اعتکاف</strong> و تعیین دقیق جای خواب هر حلقه و فرد، جلوگیری از تماس فیزیکی نامتعارف و نظارت بر سکوت کامل خوابگاه (با اختصاص گوشه‌ای آرام برای معدود افرادی که خوابشان نمی‌برد).</li>
+                                <li>اجرای قانون <strong>جمع‌آوری پتو، ممنوعیت تعویض لباس در جمع و پوشیدن لباس رسمی</strong> در زمان بیداری.</li>
+                                <li>عدم دخالت سایر واحدها در کار انتظامات (هرگونه تذکر کادر صرفاً از طریق مربی حلقه) و جمع‌آوری سریع جوّسازی‌های منفی.</li>
                                 <li>ضابطه‌مند کردن دیدار والدین (صرفاً با هماهنگی قبلی در بازه یک ساعت بعد از نماز یا حذف کامل) و کنترل ورود خدام هیأت.</li>
-                                <li>ابلاغ روند مکتوب برخورد با افراد هنجارشکن پیش از ورود و شیفت‌بندی بیداری در ساعات خواب.</li>
                             </ul>
                         </div>
 
-                        <div class="bg-rose-50/50 rounded-2xl p-5 border border-rose-100 space-y-2">
-                            <h3 class="font-extrabold text-rose-950">واحد پزشکی و بهداشتی</h3>
+                        <div class="bg-rose-50/50 rounded-2xl p-4 sm:p-5 border border-rose-100 space-y-2">
+                            <h3 class="font-extrabold text-rose-950 text-sm sm:text-base">واحد پزشکی و بهداشتی</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li>استقرار شیفتی تیم پزشکی مجرب، شناسایی پزشکان معتکف و تأمین دارو از اداره بهداشت.</li>
-                                <li>هماهنگی با اورژانس و تاکسی تلفنی برای انتقال بیماران در مواقع ضروری.</li>
-                                <li>نظارت بر بهداشت آشپزخانه، سرویس‌ها و تأمین سطل زباله، دستمال کاغذی و صابون بدون عطر.</li>
-                                <li>پایش بیماری‌های واگیردار هنگام ثبت‌نام و پذیرش.</li>
+                                <li>استقرار شیفتی تیم پزشکی مجرب (با نصب تابلو «دکتر» برای ایجاد آرامش روانی)، شناسایی پزشکان معتکف و تجهیز نقطه اورژانس.</li>
+                                <li>تأمین پکیج داروهای عمومی، دمنوش، نبات و قرص مسکن، و هماهنگی لوکیشن اورژانس در گوشی مربیان.</li>
+                                <li>نظارت مستمر بر بهداشت آشپزخانه (آشپزی با وضو)، سرویس‌ها و تأمین سطل زباله، دستمال کاغذی و صابون بدون عطر.</li>
+                                <li>پایش بیماری‌های واگیردار، آلرژی‌ها و داروهای مصرفی هنگام ثبت‌نام و پذیرش (به‌صورت محرمانه).</li>
                             </ul>
                         </div>
                     </div>
                 </section>
 
                 <!-- ۷. معاونت نیروی انسانی (جدید) -->
-                <section id="dept-hr" class="searchable-card bg-gradient-to-br from-amber-50/90 to-white rounded-3xl shadow-sm border-t-4 border-amber-500 border-x border-b border-amber-200 p-6 sm:p-8 space-y-6">
+                <section id="dept-hr" class="scroll-section searchable-card bg-gradient-to-br from-amber-50/90 to-white rounded-3xl shadow-sm border-t-4 border-amber-500 border-x border-b border-amber-200 p-5 sm:p-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-amber-200/70 pb-4">
                         <div class="flex items-center gap-3">
-                            <span class="w-11 h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-lg">۷</span>
+                            <span class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-amber-500 text-slate-950 flex items-center justify-center font-black text-lg shrink-0">۷</span>
                             <div>
-                                <h2 class="text-2xl font-black text-slate-900">معاونت نیروی انسانی *</h2>
+                                <h2 class="text-xl sm:text-2xl font-black text-slate-900">معاونت نیروی انسانی *</h2>
                                 <p class="text-xs sm:text-sm text-amber-800">واحدها: جذب و کادرسازی | ساماندهی ارتباطات و پایگاه داده | تداوم ارتباط</p>
                             </div>
                         </div>
@@ -1099,9 +1143,9 @@
                         <strong>فلسفه تشکیل:</strong> حل مشکل ناهماهنگی و تماس‌های موازی واحدهای مختلف (ثبت‌نام، جذب مربی، روابط عمومی و...) با معتکفین و والدین، تأمین و سازماندهی کادر اجرایی و مربیان، و مدیریت فرآیند جذب و تداوم ارتباط تربیتی پس از اعتکاف.
                     </div>
 
-                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-sm text-slate-700 leading-relaxed">
-                        <div class="bg-white rounded-2xl p-5 border border-amber-200/80 space-y-2 shadow-2xs">
-                            <h3 class="font-extrabold text-amber-950">واحد جذب و کادرسازی *</h3>
+                    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 space-y-2 shadow-2xs">
+                            <h3 class="font-extrabold text-amber-950 text-sm sm:text-base">واحد جذب و کادرسازی *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li><code>*</code> شناسایی، گزینش و سازماندهی خدام، کادر و مربیان از حداقل دو ماه قبل.</li>
                                 <li><code>*</code> شناسایی دانش‌آموزان مستعد و زمینه‌داران (به‌ویژه <strong>پایه نهم</strong>) برای کادرسازی سال‌های آینده.</li>
@@ -1109,8 +1153,8 @@
                             </ul>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 border border-amber-200/80 space-y-2 shadow-2xs">
-                            <h3 class="font-extrabold text-amber-950">واحد ساماندهی ارتباطات و پایگاه داده *</h3>
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 space-y-2 shadow-2xs">
+                            <h3 class="font-extrabold text-amber-950 text-sm sm:text-base">واحد ساماندهی ارتباطات و پایگاه داده *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
                                 <li><code>*</code> <strong>پنجره واحد ارتباط با معتکفین و اولیا:</strong> یکپارچه‌سازی تمام تماس‌ها و پیامک‌ها برای جلوگیری از تماس‌های تکراری و ناهماهنگ واحدها.</li>
                                 <li><code>*</code> ایجاد و به‌روزرسانی بانک اطلاعاتی جامع معتکفین، مربیان و خدام و بایگانی کنار کتاب کار.</li>
@@ -1118,11 +1162,11 @@
                             </ul>
                         </div>
 
-                        <div class="bg-white rounded-2xl p-5 border border-amber-200/80 space-y-2 shadow-2xs">
-                            <h3 class="font-extrabold text-amber-950">واحد تداوم ارتباط *</h3>
+                        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-amber-200/80 space-y-2 shadow-2xs">
+                            <h3 class="font-extrabold text-amber-950 text-sm sm:text-base">واحد تداوم ارتباط *</h3>
                             <ul class="list-disc list-inside space-y-1.5">
-                                <li><code>*</code> طراحی و اجرای <strong>برنامه تربیتی یک‌ساله</strong> برای معتکفین پس از پایان اعتکاف.</li>
-                                <li><code>*</code> برگزاری اردوهای تربیتی، هیأت تداوم، جلسات هفتگی و گعده‌ها با همکاری معاونت فرهنگی.</li>
+                                <li><code>*</code> اجرای چرخه سه‌گانه <strong>«اتصال، نگهداشت و ارتقاء»</strong> پس از اعتکاف (معرفی مربی و مسیر ارتباطی پیش از خروج، حفظ ارتباط آرام و مستمر بدون فشار، و ارتقاء تدریجی علمی و معنوی).</li>
+                                <li><code>*</code> برگزاری اردوهای تربیتی، هیأت تداوم، جلسات هفتگی و گعده‌ها با همکاری معاونت فرهنگی و توانمندسازی کادر با دوره‌های تخصصی.</li>
                                 <li><code>*</code> پیگیری مستمر وضعیت معنوی و تحصیلی دانش‌آموزان از طریق مربیان حلقات.</li>
                             </ul>
                         </div>
@@ -1130,15 +1174,15 @@
                 </section>
 
                 <!-- هماهنگی‌های پیش از اعتکاف -->
-                <section id="pre-event" class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                <section id="pre-event" class="scroll-section grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                         <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center">
+                            <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-700 flex items-center justify-center shrink-0">
                                 <i data-lucide="users-round" class="w-5 h-5"></i>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-black text-slate-900">نکات جلسه توجیهی با خانواده‌ها</h3>
+                            <h3 class="text-base sm:text-xl font-black text-slate-900">نکات جلسه توجیهی با خانواده‌ها</h3>
                         </div>
-                        <ol class="list-decimal list-inside space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <ol class="list-decimal list-inside space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <li>معرفی سابقه مجموعه و برنامه‌های تداومی (تبیین اینکه اعتکاف نقطه شروع است).</li>
                             <li>چاپ و توزیع برنامه اعتکاف و برنامه‌های پس از آن بین والدین.</li>
                             <li>دغدغه‌سازی تربیتی برای پدر و مادرها.</li>
@@ -1147,17 +1191,17 @@
                         </ol>
                     </div>
 
-                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-4">
+                    <div class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-4">
                         <div class="flex items-center gap-3 border-b border-slate-100 pb-3">
-                            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center">
+                            <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-700 flex items-center justify-center shrink-0">
                                 <i data-lucide="building-2" class="w-5 h-5"></i>
                             </div>
-                            <h3 class="text-lg sm:text-xl font-black text-slate-900">هماهنگی‌های برون‌سازمانی با نهادها</h3>
+                            <h3 class="text-base sm:text-xl font-black text-slate-900">هماهنگی‌های برون‌سازمانی با نهادها</h3>
                         </div>
-                        <ul class="space-y-2.5 text-sm text-slate-700 leading-relaxed">
+                        <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed">
                             <li class="flex items-start gap-2"><i data-lucide="shield" class="w-4 h-4 text-cyan-600 mt-1 shrink-0"></i> <span><strong>نیروی انتظامی یا بسیج:</strong> تأمین امنیت محل اعتکاف و وسایل نقلیه.</span></li>
                             <li class="flex items-start gap-2"><i data-lucide="zap" class="w-4 h-4 text-cyan-600 mt-1 shrink-0"></i> <span><strong>اداره برق:</strong> جلوگیری از قطع برق در ایام مراسم.</span></li>
-                            <li class="flex items-start gap-2"><i data-lucide="radio" class="w-4 h-4 text-cyan-600 mt-1 shrink-0"></i> <span><strong>تجهیزات ارتباطی:</strong> تهیه بیسیم برای ارتباط میان بخش خواهران و برادران.</span></li>
+                            <li class="flex items-start gap-2"><i data-lucide="radio" class="w-4 h-4 text-cyan-600 mt-1 shrink-0"></i> <span><strong>تجهیزات ارتباطی:</strong> تهیه بیسیم برای ارتباط میان بخش‌های اجرایی و انتظامات.</span></li>
                             <li class="bg-cyan-50/70 p-3 rounded-xl text-xs text-cyan-950 border border-cyan-100">
                                 <strong>توجه:</strong> هماهنگی‌های شهری (اورژانس، آتش‌نشانی، راهنمایی و رانندگی، شهرداری و اتوبوسرانی) توسط <strong>واحد پشتیبانی</strong> و هماهنگی با آموزش و پرورش توسط <strong>دبیر اجرایی</strong> انجام می‌شود.
                             </li>
@@ -1166,14 +1210,14 @@
                 </section>
 
                 <!-- گانت‌چارت (زمان‌بندی معکوس اجرایی) -->
-                <section id="gantt-chart" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                <section id="gantt-chart" class="scroll-section searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
                     <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                         <div class="flex items-center gap-3">
-                            <div class="w-11 h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center">
-                                <i data-lucide="calendar-clock" class="w-6 h-6"></i>
+                            <div class="w-10 h-10 sm:w-11 sm:h-11 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center shrink-0">
+                                <i data-lucide="calendar-clock" class="w-5 h-5 sm:w-6 sm:h-6"></i>
                             </div>
                             <div>
-                                <h2 class="text-xl sm:text-2xl font-black text-slate-900">گانت‌چارت (زمان‌بندی معکوس اجرایی)</h2>
+                                <h2 class="text-lg sm:text-2xl font-black text-slate-900">گانت‌چارت (زمان‌بندی معکوس اجرایی)</h2>
                                 <p class="text-xs sm:text-sm text-slate-500">نقشه راه کنترل پیشرفت کارها از ۶۰ روز قبل تا تداوم طول سال</p>
                             </div>
                         </div>
@@ -1183,61 +1227,61 @@
                         <table class="w-full text-right border-collapse text-xs sm:text-sm">
                             <thead>
                                 <tr class="bg-slate-900 text-white">
-                                    <th class="p-3.5 font-bold whitespace-nowrap w-44">بازه زمانی</th>
-                                    <th class="p-3.5 font-bold">اقدامات کلیدی و مصوبات اجرایی</th>
-                                    <th class="p-3.5 font-bold w-56">واحدهای مسئول</th>
+                                    <th class="p-3 sm:p-3.5 font-bold whitespace-nowrap w-40 sm:w-44">بازه زمانی</th>
+                                    <th class="p-3 sm:p-3.5 font-bold">اقدامات کلیدی و مصوبات اجرایی</th>
+                                    <th class="p-3 sm:p-3.5 font-bold w-48 sm:w-56">واحدهای مسئول</th>
                                 </tr>
                             </thead>
                             <tbody class="divide-y divide-slate-200">
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۶۰ روز مانده (۲ ماه قبل)</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">تشکیل ستاد اجرایی؛ انتخاب محور سال، شهید محوری و شعار؛ آغاز شناسایی و دعوت از مربیان؛ مذاکره با آموزش و پرورش و مدارس؛ شناسایی و قطعی کردن مسجد و حسینیه.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">دبیر اجرایی، فرهنگی، نیروی انسانی</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۶۰ روز مانده (۲ ماه قبل)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">تشکیل ستاد اجرایی؛ انتخاب محور سال، شهید محوری و شعار؛ آغاز شناسایی و دعوت از مربیان؛ مذاکره با آموزش و پرورش و مدارس؛ شناسایی و قطعی کردن مسجد و حسینیه.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">دبیر اجرایی، فرهنگی، نیروی انسانی</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۴۵ روز مانده (۱/۵ ماه قبل)</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">ارائه تقویم محتوایی و رسانه‌ای به دبیر اجرایی؛ طراحی هویت بصری (پوستر، بنر، نقشه گنج)؛ راه‌اندازی درگاه پرداخت و سامانه پیامکی؛ دعوت از سخنرانان و مداحان شاخص.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">روابط عمومی (تولیدات)، تأمین (مالی)، فرهنگی (تشریفات)</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۴۵ روز مانده (۱/۵ ماه قبل)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">ارائه تقویم محتوایی و رسانه‌ای به دبیر اجرایی؛ طراحی هویت بصری (پوستر، بنر، نقشه گنج)؛ راه‌اندازی درگاه پرداخت و سامانه پیامکی؛ دعوت از سخنرانان و مداحان شاخص.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">روابط عمومی (تولیدات)، تأمین (مالی)، فرهنگی (تشریفات)</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۳۰ روز مانده (۱ ماه قبل)</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">آغاز تبلیغات محیطی و مجازی؛ شروع مرحله اول (پیش‌ثبت‌نام)؛ مخاطب‌شناسی و بررسی وضعیت روحی دانش‌آموزان؛ عقد قرارداد با چند آشپزخانه و تأمین بانی؛ هماهنگی پتو و تجهیزات امانی.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">نظم و آرایش (ثبت‌نام)، روابط عمومی، تدارکات، تأمین</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۳۰ روز مانده (۱ ماه قبل)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">آغاز تبلیغات محیطی و مجازی؛ شروع مرحله اول (پیش‌ثبت‌نام)؛ مخاطب‌شناسی و بررسی وضعیت روحی دانش‌آموزان؛ عقد قرارداد با چند آشپزخانه و تأمین بانی؛ هماهنگی پتو و تجهیزات امانی.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">نظم و آرایش (ثبت‌نام)، روابط عمومی، تدارکات، تأمین</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۱۴ روز مانده (۲ هفته قبل)</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">آغاز ثبت‌نام نهایی و اخذ رضایت‌نامه؛ نهایی‌سازی کاربرگ‌ها، بسته‌های معرفتی و هدایا؛ هماهنگی با نهادهای شهری (اورژانس، آتش‌نشانی، برق، انتظامی و...).</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">نظم و آرایش، فرهنگی (اقلام)، تأمین</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۱۴ روز مانده (۲ هفته قبل)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">آغاز ثبت‌نام نهایی و اخذ رضایت‌نامه؛ نهایی‌سازی کاربرگ‌ها، بسته‌های معرفتی و هدایا؛ هماهنگی با نهادهای شهری (اورژانس، آتش‌نشانی، برق، انتظامی و...).</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">نظم و آرایش، فرهنگی (اقلام)، تأمین</td>
                                 </tr>
                                 <tr class="bg-amber-50/60 hover:bg-amber-50 transition">
-                                    <td class="p-3.5 font-extrabold text-amber-900 whitespace-nowrap">۷ روز مانده (۱ هفته قبل)</td>
-                                    <td class="p-3.5 text-slate-800 leading-relaxed"><strong>بستن پرونده ثبت‌نام</strong> و قطعی کردن آمار؛ تقسیم‌بندی حلقه‌ها؛ برگزاری <strong>جلسه توجیهی جامع مربیان و خدام</strong>؛ جلسه حضوری با والدین و ارائه نقشه گنج؛ اعلام منوی غذایی به اولیا.</td>
-                                    <td class="p-3.5 font-bold text-amber-900">دبیر اجرایی، نیروی انسانی، فرهنگی، نظم و آرایش، تدارکات</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-amber-900 whitespace-nowrap">۷ روز مانده (۱ هفته قبل)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-800 leading-relaxed"><strong>بستن پرونده ثبت‌نام</strong> و قطعی کردن آمار؛ تقسیم‌بندی حلقه‌ها؛ برگزاری <strong>جلسه توجیهی جامع مربیان و خدام</strong>؛ جلسه حضوری با والدین و ارائه نقشه گنج؛ اعلام منوی غذایی به اولیا.</td>
+                                    <td class="p-3 sm:p-3.5 font-bold text-amber-900">دبیر اجرایی، نیروی انسانی، فرهنگی، نظم و آرایش، تدارکات</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۳ روز مانده</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">رفع نواقص فنی مسجد (آب گرم، گرمایش، سیستم صوت مجزای خوابگاه، برق و نور)؛ خرید اقلام مصرفی و بهداشتی؛ آماده‌سازی فایل‌های صوتی و تصویری مراسمات.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">تأمین (زیرساخت/پشتیبانی)، فضاسازی، فرهنگی</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۳ روز مانده</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">رفع نواقص فنی مسجد (آب گرم، گرمایش، سیستم صوت مجزای خوابگاه، برق و نور)؛ خرید اقلام مصرفی و بهداشتی؛ آماده‌سازی فایل‌های صوتی و تصویری مراسمات.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">تأمین (زیرساخت/پشتیبانی)، فضاسازی، فرهنگی</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۱ روز مانده</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">نظافت کامل مسجد؛ نصب دکور بیرونی و داخلی، سنگر، فضای مطالعه و تابلوها؛ پهن کردن پتوها و جانمایی خوابگاه؛ استقرار تیم پزشکی و راه‌اندازی میزهای اکسل پذیرش.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">فضاسازی، تدارکات (نظافت)، نظم و آرایش، تأمین</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">۱ روز مانده</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">نظافت کامل مسجد؛ نصب دکور بیرونی و داخلی، سنگر، فضای مطالعه، ویدئووال و تابلوها؛ پهن کردن پتوها و جانمایی خوابگاه؛ استقرار تیم پزشکی و راه‌اندازی میزهای اکسل پذیرش.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">فضاسازی، تدارکات (نظافت)، نظم و آرایش، تأمین</td>
                                 </tr>
                                 <tr class="bg-emerald-50/60 hover:bg-emerald-50 transition">
-                                    <td class="p-3.5 font-extrabold text-emerald-900 whitespace-nowrap">ایام اعتکاف (۳ روز)</td>
-                                    <td class="p-3.5 text-slate-800 leading-relaxed">اجرای سین برنامه سالانه؛ برگزاری جلسات ارزیابی روزانه ستاد؛ رعایت شیفت‌بندی استراحت کادر؛ ثبت لحظه‌ای مستندات تصویری و مالی.</td>
-                                    <td class="p-3.5 font-bold text-emerald-900">تمامی معاونت‌ها به راهبری دبیر اجرایی</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-emerald-900 whitespace-nowrap">ایام اعتکاف (۳ روز)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-800 leading-relaxed">اجرای سین ۳ روزه کامل اعتکاف؛ برگزاری جلسات ارزیابی روزانه ستاد؛ رعایت شیفت‌بندی استراحت کادر؛ ثبت لحظه‌ای مستندات تصویری و مالی.</td>
+                                    <td class="p-3 sm:p-3.5 font-bold text-emerald-900">تمامی معاونت‌ها به راهبری دبیر اجرایی</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">تا یکشنبه بعد از اعتکاف</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">نظافت و تحویل بی‌نقص مسجد و تجهیزات امانی؛ تسویه حساب و تحویل <strong>لیست بانیان و ریز هزینه‌ها</strong>؛ برگزاری جلسه آسیب‌شناسی؛ <strong>بایگانی تمامی فایل‌های خام و اسناد سال کنار کتابچه</strong>.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">دبیر اجرایی، تأمین (مالی/پشتیبانی)، روابط عمومی، نیروی انسانی</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">تا یکشنبه بعد از اعتکاف</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">نظافت و تحویل بی‌نقص مسجد و تجهیزات امانی؛ تسویه حساب و تحویل <strong>لیست بانیان و ریز هزینه‌ها</strong>؛ برگزاری جلسه آسیب‌شناسی؛ <strong>بایگانی تمامی فایل‌های خام و اسناد سال کنار کتابچه</strong>.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">دبیر اجرایی، تأمین (مالی/پشتیبانی)، روابط عمومی، نیروی انسانی</td>
                                 </tr>
                                 <tr class="hover:bg-slate-50 transition">
-                                    <td class="p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">طول سال (تداوم)</td>
-                                    <td class="p-3.5 text-slate-700 leading-relaxed">اجرای برنامه تربیتی یک‌ساله، اردوهای تداوم، گعده‌های هفتگی و پرورش کادر پایه نهم برای دوره بعد.</td>
-                                    <td class="p-3.5 font-semibold text-slate-600">نیروی انسانی (تداوم ارتباط)، فرهنگی</td>
+                                    <td class="p-3 sm:p-3.5 font-extrabold text-brand-800 bg-brand-50/40 whitespace-nowrap">طول سال (تداوم)</td>
+                                    <td class="p-3 sm:p-3.5 text-slate-700 leading-relaxed">اجرای برنامه تربیتی یک‌ساله، اردوهای تداوم، گعده‌های هفتگی و پرورش کادر پایه نهم برای دوره بعد.</td>
+                                    <td class="p-3 sm:p-3.5 font-semibold text-slate-600">نیروی انسانی (تداوم ارتباط)، فرهنگی</td>
                                 </tr>
                             </tbody>
                         </table>
@@ -1245,23 +1289,23 @@
                 </section>
 
                 <!-- پیوست‌های سالانه -->
-                <section id="appendices" class="space-y-8 pt-4">
-                    <div class="bg-brand-950 text-white rounded-3xl p-6 sm:p-8 space-y-3 shadow-lg border-b-4 border-amber-400">
+                <section id="appendices" class="scroll-section space-y-8 pt-2">
+                    <div class="bg-brand-950 text-white rounded-3xl p-5 sm:p-8 space-y-3 shadow-lg border-b-4 border-amber-400">
                         <div class="flex items-center gap-3">
-                            <i data-lucide="paperclip" class="w-7 h-7 text-amber-400"></i>
-                            <h2 class="text-2xl sm:text-3xl font-black">پیوست‌های سالانه (مصادیق اجرایی دوره‌ها)</h2>
+                            <i data-lucide="paperclip" class="w-6 h-6 sm:w-7 sm:h-7 text-amber-400 shrink-0"></i>
+                            <h2 class="text-xl sm:text-3xl font-black">پیوست‌های سالانه (مصادیق اجرایی دوره‌ها)</h2>
                         </div>
-                        <p class="text-sm text-brand-100 leading-relaxed">
+                        <p class="text-xs sm:text-sm text-brand-100 leading-relaxed">
                             محتوای این بخش شامل برنامه‌ها، سین‌های اجرایی و طرح‌های مصداقی است که مختص یک سال خاص طراحی و اجرا شده‌اند. پس از پایان هر دوره، سین برنامه و گزارش آن سال در این بخش افزوده می‌شود و <strong>تمامی فایل‌های خام (پوسترها، بنرها، کاربرگ‌ها، اکسل‌ها و فایل‌های گرافیکی) در پوشه همان سال در کنار این سند بایگانی می‌گردند.</strong>
                         </p>
                     </div>
 
                     <!-- پیوست ۱: سین برنامه ۱۴۰۳ با تب‌های تعاملی -->
-                    <div id="appendix-1" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                    <div id="appendix-1" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
                         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                             <div>
                                 <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg">پیوست ۱</span>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">سین برنامه اجرایی اعتکاف (سال ۱۴۰۳)</h3>
+                                <h3 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">سین برنامه اجرایی اعتکاف (سال ۱۴۰۳)</h3>
                             </div>
                             <a href="#dept-cultural" class="text-xs font-bold text-slate-500 hover:text-brand-700 flex items-center gap-1 no-print">
                                 <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i> بازگشت به واحد تشریفات
@@ -1270,16 +1314,16 @@
 
                         <!-- دکمه‌های انتخاب روز -->
                         <div class="flex flex-wrap gap-2 no-print" id="sinTabs">
-                            <button onclick="filterSinDay('all')" data-day="all" class="sin-tab-btn active bg-brand-600 text-white px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">نمایش همه روزها</button>
-                            <button onclick="filterSinDay('night0')" data-day="night0" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">شب پذیرش</button>
-                            <button onclick="filterSinDay('day1')" data-day="day1" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز اول</button>
-                            <button onclick="filterSinDay('day2')" data-day="day2" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز دوم</button>
-                            <button onclick="filterSinDay('day3')" data-day="day3" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز سوم</button>
+                            <button onclick="filterSinDay('all')" data-day="all" class="sin-tab-btn active bg-brand-600 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">نمایش همه روزها</button>
+                            <button onclick="filterSinDay('night0')" data-day="night0" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">شب پذیرش</button>
+                            <button onclick="filterSinDay('day1')" data-day="day1" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز اول</button>
+                            <button onclick="filterSinDay('day2')" data-day="day2" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز دوم</button>
+                            <button onclick="filterSinDay('day3')" data-day="day3" class="sin-tab-btn bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition">روز سوم</button>
                         </div>
 
                         <div class="grid grid-cols-1 md:grid-cols-2 gap-6" id="sinCardsContainer">
                             <!-- شب پذیرش -->
-                            <div class="sin-day-card bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3" data-day="night0">
+                            <div class="sin-day-card bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3" data-day="night0">
                                 <h4 class="font-black text-brand-900 border-b border-slate-200 pb-2 flex items-center justify-between">
                                     <span>شب پذیرش (۱۴۰۳)</span>
                                     <span class="text-xs font-normal text-slate-500">آغاز سفر</span>
@@ -1297,7 +1341,7 @@
                             </div>
 
                             <!-- روز اول -->
-                            <div class="sin-day-card bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3" data-day="day1">
+                            <div class="sin-day-card bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3" data-day="day1">
                                 <h4 class="font-black text-brand-900 border-b border-slate-200 pb-2 flex items-center justify-between">
                                     <span>روز اول (۱۴۰۳)</span>
                                     <span class="text-xs font-normal text-slate-500">۱۳ رجب</span>
@@ -1324,7 +1368,7 @@
                             </div>
 
                             <!-- روز دوم -->
-                            <div class="sin-day-card bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3" data-day="day2">
+                            <div class="sin-day-card bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3" data-day="day2">
                                 <h4 class="font-black text-brand-900 border-b border-slate-200 pb-2 flex items-center justify-between">
                                     <span>روز دوم (۱۴۰۳)</span>
                                     <span class="text-xs font-normal text-slate-500">۱۴ رجب</span>
@@ -1349,7 +1393,7 @@
                             </div>
 
                             <!-- روز سوم -->
-                            <div class="sin-day-card bg-slate-50 rounded-2xl p-5 border border-slate-200/80 space-y-3" data-day="day3">
+                            <div class="sin-day-card bg-slate-50 rounded-2xl p-4 sm:p-5 border border-slate-200/80 space-y-3" data-day="day3">
                                 <h4 class="font-black text-brand-900 border-b border-slate-200 pb-2 flex items-center justify-between">
                                     <span>روز سوم (۱۴۰۳)</span>
                                     <span class="text-xs font-normal text-slate-500">۱۵ رجب (ام‌داوود و وداع)</span>
@@ -1369,11 +1413,11 @@
                     </div>
 
                     <!-- پیوست ۲: الگو و ساختار ویژه برنامه‌ها -->
-                    <div id="appendix-2" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-6 sm:p-8 space-y-6">
+                    <div id="appendix-2" class="searchable-card bg-white rounded-3xl shadow-sm border border-slate-200/80 p-5 sm:p-8 space-y-6">
                         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
                             <div>
                                 <span class="text-xs font-bold text-brand-600 bg-brand-50 px-2.5 py-1 rounded-lg">پیوست ۲</span>
-                                <h3 class="text-xl sm:text-2xl font-black text-slate-900 mt-1">الگو و ساختار ویژه برنامه‌های دوره قبل</h3>
+                                <h3 class="text-lg sm:text-2xl font-black text-slate-900 mt-1">الگو و ساختار ویژه برنامه‌های دوره قبل</h3>
                                 <p class="text-xs sm:text-sm text-slate-500 mt-1">محوریت روزها: روز اول امام علی (ع) | روز دوم شهدا | روز سوم وداع</p>
                             </div>
                             <a href="#dept-cultural" class="text-xs font-bold text-slate-500 hover:text-brand-700 flex items-center gap-1 no-print">
@@ -1381,30 +1425,30 @@
                             </a>
                         </div>
 
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-sm text-slate-700 leading-relaxed">
-                            <div class="bg-amber-50/50 border border-amber-200/70 rounded-2xl p-5 space-y-2.5">
-                                <h4 class="font-black text-amber-950 text-base">الف) ویژه برنامه شب اول: میلاد امیرالمؤمنین (ع)</h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                            <div class="bg-amber-50/50 border border-amber-200/70 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <h4 class="font-black text-amber-950 text-sm sm:text-base">الف) ویژه برنامه شب اول: میلاد امیرالمؤمنین (ع)</h4>
                                 <p><strong>رویکرد:</strong> ایجاد شادی، سرور، صمیمیت سریع بین مربیان و بچه‌ها و شروع پرشور.</p>
                                 <p><strong>اجزا:</strong> تلاوت قرآن (قاری نوجوان)، کلیپ، توزیع دفترچه، خودکار، مهر و صلوات‌شمار، سخنرانی شاد، مولودی‌خوانی، احکام ابتدایی چندرسانه‌ای و پذیرایی (شربت و کیک بزرگ).</p>
                                 <p class="text-xs bg-white p-2.5 rounded-xl border border-amber-200"><strong>تذکر:</strong> برگزاری در حسینیه خارج از مسجد (به دلیل نبود وقت شرعی اعتکاف تا سحر و حفظ حرمت مسجد هنگام کف‌زنی)، اعزام گروهی و حداکثر ۲ ساعت زمان.</p>
                             </div>
 
-                            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-5 space-y-2.5">
-                                <h4 class="font-black text-slate-900 text-base">ب) ویژه برنامه شب دوم: یادواره شهدا</h4>
+                            <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <h4 class="font-black text-slate-900 text-sm sm:text-base">ب) ویژه برنامه شب دوم: یادواره شهدا</h4>
                                 <p><strong>فضاسازی:</strong> جعبه مهمات، کلاه‌خود، تور استتار، سربند، پلاک و تصاویر شهدای دفاع مقدس و مدافع حرم.</p>
                                 <p><strong>اجزا:</strong> کلیپ مدافعان حرم، قرآن، انگیزه‌سازی مجری، تئاتر طنز دفاع مقدس (انفجار خنده و سپس اشک)، روایت‌گری احساسی روحانی توانمند و توزیع کتاب، چفیه و پلاک.</p>
                                 <p class="text-xs bg-white p-2.5 rounded-xl border border-slate-200"><strong>تذکر:</strong> کم کردن یا خاموش کردن چراغ‌ها هنگام روایت‌گری برای راحت‌تر اشک ریختن نوجوانان.</p>
                             </div>
 
-                            <div class="bg-rose-50/50 border border-rose-200/70 rounded-2xl p-5 space-y-2.5">
-                                <h4 class="font-black text-rose-950 text-base">ج) ویژه برنامه شب سوم: شهادت حضرت زینب (س)</h4>
+                            <div class="bg-rose-50/50 border border-rose-200/70 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <h4 class="font-black text-rose-950 text-sm sm:text-base">ج) ویژه برنامه شب سوم: شهادت حضرت زینب (س)</h4>
                                 <p><strong>آماده‌سازی:</strong> تبلیغ حلقه‌ها روی سبک زندگی شهدا از صبح تا شب و انگیزه‌سازی بدون افشای ماجرا («امشب یه مهمون ویژه داریم...»).</p>
                                 <p><strong>اجزا:</strong> کلیپ، قرآن، سخنرانی و روضه، توزیع دستمال اشک و برگه‌های وصیت‌نامه، <strong>آوردن شهید گمنام</strong> و طواف در مسجد، استقرار تابوت و پارچه‌کشی برای دل‌نوشته بچه‌ها.</p>
                             </div>
 
-                            <div class="bg-brand-50/50 border border-brand-200/70 rounded-2xl p-5 space-y-2.5">
-                                <h4 class="font-black text-brand-950 text-base">د) ویژه برنامه روز سوم و وداع</h4>
-                                <ol class="list-decimal list-inside space-y-1 text-xs sm:text-sm">
+                            <div class="bg-brand-50/50 border border-brand-200/70 rounded-2xl p-4 sm:p-5 space-y-2.5">
+                                <h4 class="font-black text-brand-950 text-sm sm:text-base">د) ویژه برنامه روز سوم و وداع</h4>
+                                <ol class="list-decimal list-inside space-y-1">
                                     <li>بیان فلسفه اعمال ام‌داوود قبل از اذان ظهر.</li>
                                     <li>شروع اعمال بعد از نماز عصر (توحید، حمد و آیت‌الکرسی).</li>
                                     <li><strong>برنامه «خاطره شیرین»:</strong> نگارش خاطره قبل از ظهر و قرائت پشت تریبون بعد از عصر.</li>
@@ -1424,19 +1468,22 @@
     <!-- فوتر -->
     <footer class="bg-slate-900 text-slate-400 border-t border-slate-800 mt-16 py-10 text-center text-xs sm:text-sm">
         <div class="max-w-7xl mx-auto px-4 space-y-2">
-            <p class="text-white font-bold">کتاب کار جامع اعتکاف دانش‌آموزی «۳ روز تا بی‌نهایت» — نسخه ۱.۴.۰</p>
+            <p class="text-white font-bold">کتاب کار جامع اعتکاف دانش‌آموزی «۳ روز تا بی‌نهایت» — آخرین ویرایش: ۱۵ آذر ۱۴۰۵</p>
             <p>دبیرخانه اعتکاف دانش‌آموزی هیأت مکتب‌الشهداء تفت | برگرفته از طرح‌های کارآمد جامعه ایمانی مشعر</p>
         </div>
     </footer>
 
-    <!-- منوی موبایل کشویی -->
+    <!-- منوی موبایل کشویی (Bottom/Side Drawer) -->
     <div id="mobileDrawer" class="fixed inset-0 z-50 hidden no-print">
-        <div class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs" id="mobileDrawerBackdrop"></div>
-        <div class="fixed inset-y-0 right-0 w-72 bg-white shadow-2xl p-5 overflow-y-auto flex flex-col justify-between">
+        <div class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs" id="mobileDrawerBackdrop"></div>
+        <div class="fixed inset-y-0 right-0 w-72 sm:w-80 bg-white shadow-2xl p-5 overflow-y-auto flex flex-col justify-between">
             <div>
                 <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-4">
-                    <span class="font-black text-brand-900">فهرست کتاب کار</span>
-                    <button id="closeMobileDrawer" class="p-1.5 rounded-lg bg-slate-100 text-slate-600">
+                    <span class="font-black text-brand-900 flex items-center gap-2">
+                        <i data-lucide="list-tree" class="w-4 h-4 text-brand-600"></i>
+                        فهرست سرفصل‌ها
+                    </span>
+                    <button id="closeMobileDrawer" class="p-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700">
                         <i data-lucide="x" class="w-5 h-5"></i>
                     </button>
                 </div>
@@ -1455,20 +1502,57 @@
         mobileNavLinks.innerHTML = tocNav.innerHTML;
 
         const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const floatingTocBtn = document.getElementById('floatingTocBtn');
         const mobileDrawer = document.getElementById('mobileDrawer');
         const closeMobileDrawer = document.getElementById('closeMobileDrawer');
         const mobileDrawerBackdrop = document.getElementById('mobileDrawerBackdrop');
 
         function toggleDrawer(show) {
             mobileDrawer.classList.toggle('hidden', !show);
+            if (show) {
+                // اسکرول خودکار به آیتم هایلایت‌شده در منوی موبایل
+                const activeLink = mobileNavLinks.querySelector('.active-toc');
+                if (activeLink) {
+                    activeLink.scrollIntoView({ block: 'center', behavior: 'smooth' });
+                }
+            }
         }
 
         mobileMenuBtn.addEventListener('click', () => toggleDrawer(true));
+        floatingTocBtn.addEventListener('click', () => toggleDrawer(true));
         closeMobileDrawer.addEventListener('click', () => toggleDrawer(false));
         mobileDrawerBackdrop.addEventListener('click', () => toggleDrawer(false));
         mobileNavLinks.querySelectorAll('a').forEach(link => {
             link.addEventListener('click', () => toggleDrawer(false));
         });
+
+        // هایلایت خودکار سرفصل فعال هنگام اسکرول (ScrollSpy برای دسکتاپ و موبایل)
+        const sections = document.querySelectorAll('.scroll-section');
+        const allTocLinks = document.querySelectorAll('.toc-link');
+
+        function updateActiveToc() {
+            let currentId = '';
+            const scrollPos = window.scrollY + 180;
+
+            sections.forEach(section => {
+                if (section.offsetTop <= scrollPos) {
+                    currentId = section.getAttribute('id');
+                }
+            });
+
+            if (currentId) {
+                allTocLinks.forEach(link => {
+                    if (link.dataset.target === currentId) {
+                        link.classList.add('active-toc');
+                    } else {
+                        link.classList.remove('active-toc');
+                    }
+                });
+            }
+        }
+
+        window.addEventListener('scroll', updateActiveToc, { passive: true });
+        window.addEventListener('load', updateActiveToc);
 
         // جستجوی زنده در کارت‌های محتوایی
         const searchInput = document.getElementById('searchInput');
